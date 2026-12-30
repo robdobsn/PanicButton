@@ -8,7 +8,7 @@ interface Props { status: ModesStatus | null; onHostname: (h: string) => void }
 interface Wifi { conn: boolean; ssid: string; ip: string; hostname: string }
 
 function readWifi(n: ApiResult): Wifi {
-  // sysmodinfo/NetMan: {"hostname":"lucypanic","wifiSTA":{"conn":1,"SSID":"...","IP":"...","RSSI":-66},"wifiAP":{"SSID":"LucyPanic"}}
+  // sysmodinfo/NetMan: {"hostname":"panicbutton","wifiSTA":{"conn":1,"SSID":"...","IP":"...","RSSI":-66},"wifiAP":{"SSID":"PanicButton"}}
   const top = n as Record<string, unknown>;
   const sta = (top.wifiSTA as Record<string, unknown>) || top;
   const str = (o: Record<string, unknown>, k: string[]) => { for (const x of k) { const v = o[x]; if (typeof v === 'string' && v) return v; } return ''; };
@@ -63,7 +63,7 @@ export default function DeviceTab({ status, onHostname }: Props) {
           <label>Password</label><input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="off" />
           <button className="btn primary" onClick={join} disabled={!ssid.trim()}>Join</button>
         </div>
-        <p className="note">The button also offers its own Wi-Fi, <b>LucyPanic</b> (password <b>dontpanic</b>), where this page is at <b>http://192.168.4.1</b>.</p>
+        <p className="note">The button also offers its own Wi-Fi, <b>PanicButton</b> (password <b>dontpanic</b>), where this page is at <b>http://192.168.4.1</b>.</p>
       </Card>
 
       <Card title="Firmware">

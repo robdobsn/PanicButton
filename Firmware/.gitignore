@@ -9,25 +9,27 @@ node_modules
 .raftcli_history
 
 # Sound clips: recordings of commercial music and broadcasts stay on the owner's machine (see
-# systypes/LucyPanic/FSImage/clips/README.md). The README and the manifest are committed.
-systypes/LucyPanic/FSImage/clips/*.wav
+# systypes/PanicButton/FSImage/clips/README.md). The README and the manifest are committed.
+systypes/PanicButton/FSImage/clips/*.wav
 # Speech made with Piper (devdocs/tools/clips.py) is ours to commit: the spoken numbers for dice mode and the
 # voice prompts (wish, tease, done, pardon, cantreach, battery, setup) and the wake-word ding (made in numpy)
-!systypes/LucyPanic/FSImage/clips/one.wav
-!systypes/LucyPanic/FSImage/clips/two.wav
-!systypes/LucyPanic/FSImage/clips/three.wav
-!systypes/LucyPanic/FSImage/clips/four.wav
-!systypes/LucyPanic/FSImage/clips/five.wav
-!systypes/LucyPanic/FSImage/clips/six.wav
-!systypes/LucyPanic/FSImage/clips/ding.wav
-!systypes/LucyPanic/FSImage/clips/wish.wav
-!systypes/LucyPanic/FSImage/clips/tease.wav
-!systypes/LucyPanic/FSImage/clips/done.wav
-!systypes/LucyPanic/FSImage/clips/pardon.wav
-!systypes/LucyPanic/FSImage/clips/cantreach.wav
-!systypes/LucyPanic/FSImage/clips/battery.wav
-!systypes/LucyPanic/FSImage/clips/setup.wav
-!systypes/LucyPanic/FSImage/clips/and.wav
-!systypes/LucyPanic/FSImage/clips/mode_*.wav
+!systypes/PanicButton/FSImage/clips/one.wav
+!systypes/PanicButton/FSImage/clips/two.wav
+!systypes/PanicButton/FSImage/clips/three.wav
+!systypes/PanicButton/FSImage/clips/four.wav
+!systypes/PanicButton/FSImage/clips/five.wav
+!systypes/PanicButton/FSImage/clips/six.wav
+!systypes/PanicButton/FSImage/clips/ding.wav
+!systypes/PanicButton/FSImage/clips/wish.wav
+!systypes/PanicButton/FSImage/clips/tease.wav
+!systypes/PanicButton/FSImage/clips/done.wav
+!systypes/PanicButton/FSImage/clips/pardon.wav
+!systypes/PanicButton/FSImage/clips/cantreach.wav
+!systypes/PanicButton/FSImage/clips/battery.wav
+!systypes/PanicButton/FSImage/clips/setup.wav
+!systypes/PanicButton/FSImage/clips/and.wav
+!systypes/PanicButton/FSImage/clips/mode_*.wav
 # The card's clip set (copied to /sd/clips with devdocs/tools/upload_clips.py) stays out of git for the same reason
-systypes/LucyPanic/SDCard/
+systypes/PanicButton/SDCard/
+# The wake word model is trained on a name, so it is personal to one button (devdocs/tools/kws)
+systypes/PanicButton/FSImage/wake/*.kws

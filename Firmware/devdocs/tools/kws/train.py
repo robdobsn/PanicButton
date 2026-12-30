@@ -1,4 +1,4 @@
-"""Train the "Lucy Panic" wake word model on the synthetic speech from gen_polly.py / gen_piper.py and export it
+"""Train the wake word model on the synthetic speech from gen_polly.py / gen_piper.py and export it
 as the .kws file the firmware loads (components/PanicButtonMic), with test vectors for checking the device's arithmetic.
 
     uv run --with torch --with numpy --with scipy --with soundfile python train.py <data dir> <out dir>
@@ -10,7 +10,7 @@ the numbers are for speakers the model never heard. Every training example is ma
 1.6 s window at a random position (the whole word inside = positive; most of it outside = negative), optional
 speed change, synthetic room reverb, background noise or other speech at a random SNR, a random level down to the
 mic's few counts, a DC offset, int16 rounding, then the front end of features.py and a little feature-domain
-jitter. Outputs in <out dir>: model.pt, lucy_panic.kws, report.txt, test vectors (vec_*.wav + vec_*.json).
+jitter. Outputs in <out dir>: model.pt, wake_word.kws, report.txt, test vectors (vec_*.wav + vec_*.json).
 """
 import argparse
 import glob
@@ -175,7 +175,7 @@ class Clips:
                 if len(parts) < 3 or parts[1] != "neg":
                     continue
                 t = parts[2].lower()
-                if any(k in t for k in ("lucy", "loose", "panic", "suzy", "juicy", "pan ", "pan,", "pat", "nick", "manic", "anic")):
+                if any(k in t for k in (phrases.NAME.lower(), *phrases.SOUND_ALIKES, "loose", "panic", "pan ", "pan,", "pat", "nick", "manic", "anic")):
                     hard.add(os.path.basename(parts[0]))
         return hard
 
@@ -605,8 +605,8 @@ def main():
     report.append(line)
 
     # Export the model file and test vectors
-    size = export_kws(model, os.path.join(args.out, "lucy_panic.kws"), args.threshold, args.stride, args.smooth)
-    report.append(f"lucy_panic.kws: {size} bytes")
+    size = export_kws(model, os.path.join(args.out, "wake_word.kws"), args.threshold, args.stride, args.smooth)
+    report.append(f"wake_word.kws: {size} bytes")
     st = Streamer(model, args.stride, args.smooth, args.threshold)
     vec_rng = np.random.default_rng(5)
     for name, kind in (("pos", "pos"), ("neg", "neg"), ("noise", "noise")):

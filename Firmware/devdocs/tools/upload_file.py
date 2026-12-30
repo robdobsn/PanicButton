@@ -1,8 +1,8 @@
 """Upload one file to the button's file system (any type; upload_clips.py is for clip sets).
 
-    python devdocs/tools/upload_file.py <local file> <dest path on the device> [--host lucypanic.local]
+    python devdocs/tools/upload_file.py <local file> <dest path on the device> [--host panicbutton.local]
 
-e.g. python devdocs/tools/upload_file.py lucy_panic.kws local/wake/lucy_panic.kws --host lucypanic.local
+e.g. python devdocs/tools/upload_file.py wake_word.kws local/wake/wake_word.kws --host panicbutton.local
 The dest path is "<fs>/<folder>/<name>" (fs: local or sd). Files are fetched back from http://<host>/files/<dest path>.
 """
 import argparse
@@ -15,7 +15,7 @@ import uuid
 def upload(host, dest, path):
     with open(path, "rb") as f:
         data = f.read()
-    boundary = "----lucy" + uuid.uuid4().hex
+    boundary = "----panicbutton" + uuid.uuid4().hex
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{dest}\"\r\n"
         f"Content-Type: application/octet-stream\r\n\r\n"
@@ -30,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("dest")
-    ap.add_argument("--host", default="lucypanic.local")
+    ap.add_argument("--host", default="panicbutton.local")
     args = ap.parse_args()
     if not os.path.isfile(args.file):
         sys.exit(f"no such file {args.file}")

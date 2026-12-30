@@ -1,26 +1,27 @@
-# The "Lucy Panic" wake word: training on synthetic speech
+# The wake word: training on synthetic speech
 
 The button's wake word detector (plan §6.6; `components/PanicButtonMic/WakeWord.cpp`, fed from the mic's capture task)
 is a small keyword-spotting network trained here on synthetic speech, plus clips recorded through the button
-itself, and exported as a `.kws` file that the firmware loads from `/local/wake/lucy_panic.kws`. The shipped model
-is in the file system image (`systypes/LucyPanic/FSImage/wake/lucy_panic.kws`, its training report in
-`model_report.txt` here); a retrained word is a file upload, not a reflash. Nothing here is needed to build the
+itself, and exported as a `.kws` file that the firmware loads from `/local/wake/wake_word.kws`. The wake word is a
+name and "Panic". **The model is not in this repository**: it is trained on the name of the person the button was made
+for, so to use the wake word, set `NAME` in `phrases.py` and train your own. "The shipped model" below is the one on the
+original button. A retrained word is a file upload, not a reflash. Nothing here is needed to build the
 firmware; it is how the model file was made, how to make a better one, and how well it does.
 
 ## The pieces
 
 | File | What it does |
 |-|-|
-| `phrases.py` | The texts: six spellings of "Lucy Panic" so the synthesisers say it the ways people do, and 406 negatives: 133 near misses ("Lucy", "panic", "Lucy picnic", "Suzy panic", "a mechanic"), the button's 40 commands and questions, 233 everyday sentences (the kitchen, the television, the radio, other assistants' wake words) |
+| `phrases.py` | The texts: `NAME` (set it to yours, with the spellings and sound-alikes beside it); six spellings of the wake word so the synthesisers say it the ways people do, and 406 negatives: 133 near misses (the name, "panic", the name with "picnic", a similar name with "panic", "a mechanic"), the button's 40 commands and questions, 233 everyday sentences (the kitchen, the television, the radio, other assistants' wake words) |
 | `gen_polly.py` | Amazon Polly: all 34 English voices, each engine they have (standard/neural/generative), SSML pace and pitch variations for the positives, 60 negatives per voice. 3432 clips (1392 positive), 55k characters (a couple of dollars). Needs `aws login` |
 | `gen_piper.py` | Piper: 21 English voices from `rhasspy/piper-voices` on Hugging Face, including the multi-speaker ones (libritts_r has 904 speakers, vctk 109), with random pace and variability per clip. A few minutes on the PC per pass; `--tag <t> --texts neg` makes a second pass of negatives only (the shipped model's data: 12,244 Piper clips, 3718 of them positive) |
 | `features.py` | The front end both sides implement: DC blocker, 32 ms frames every 16 ms, Hann, 512-point FFT, 40 mel bands, log, a 1.6 s window normalised to [-1, 0] (gain-free). The reference the C++ must match |
-| `train.py` | Makes every example on the fly (clip placed in the window, speed, synthetic reverb, noise or other speech at a random SNR, the mic's few counts and DC offset, int16 rounding, feature jitter; half the synthetic examples through the measured speaker-room-mic path), trains the network, evaluates on held-out voices, measures false accepts per hour on continuous negative speech, exports `lucy_panic.kws` and test vectors |
+| `train.py` | Makes every example on the fly (clip placed in the window, speed, synthetic reverb, noise or other speech at a random SNR, the mic's few counts and DC offset, int16 rounding, feature jitter; half the synthetic examples through the measured speaker-room-mic path), trains the network, evaluates on held-out voices, measures false accepts per hour on continuous negative speech, exports `wake_word.kws` and test vectors |
 | `record_device.py` | Plays clips at the button while the voice component records its microphone raw (`{"recordFile"}`), aligns the recording to what was played and cuts out each clip as the button heard it: the speaker, the room and the PDM mic in the way. `train.py --extra <out>` trains on them (weighted), `eval_device.py` scores a model on them |
 | `device_eq.py` | From those paired recordings, the magnitude response of the speaker-room-mic path (one curve per chunk, so the spread is kept) and the mic's noise spectrum, saved as `<device>/eq.npz` for `train.py` to put on the synthetic clips |
 | `eval_device.py` | The hit rate and false detections of a model on the device-recorded clips, through the Python streamer |
 | `compare_trace.py` | Compares the C++ detector's score trace (host test or device) with the Python reference's |
-| `model_report.txt` | The shipped model's training report (run 7, 2026-12-08) |
+| `model_report.txt` | The shipped model's training report (run 7, 2026-12-08), for comparison |
 
 ## Running it
 
@@ -39,15 +40,15 @@ uv run --with numpy --with scipy --with soundfile python device_eq.py <device>
 # the shipped model's settings (the defaults are the earlier, slower layout)
 uv run --with torch --with numpy --with scipy --with soundfile python -u train.py <data> <out> --epochs 30 --workers 24 \
     --strides 2,1,2,1,1 --stride 12 --smooth 2 --extra <device> \
-    --bg ../../../systypes/LucyPanic/SDCard,<device>/noise
+    --bg ../../../systypes/PanicButton/SDCard,<device>/noise
 ```
 
-`<out>/report.txt` has the numbers; `<out>/lucy_panic.kws` is the model (about 34 KB for the default widths
+`<out>/report.txt` has the numbers; `<out>/wake_word.kws` is the model (about 34 KB for the default widths
 16,24,32,32,48,48: 8281 weights). Then try it on the button, and when it is better copy it over
-`systypes/LucyPanic/FSImage/wake/lucy_panic.kws` (and the report over `model_report.txt`) so the next build carries it:
+`systypes/PanicButton/FSImage/wake/wake_word.kws` (and the report over `model_report.txt`) so the next build carries it:
 
 ```
-python ../upload_file.py <out>/lucy_panic.kws local/wake/lucy_panic.kws --host <button>
+python ../upload_file.py <out>/wake_word.kws local/wake/wake_word.kws --host <button>
 curl "http://<button>/api/devman/cmdjson?body={\"device\":\"mic\",\"wakeReload\":1}"
 ```
 
@@ -112,7 +113,7 @@ streamer with a 77 % hit rate (`model_report.txt`). Live, the PC speaker playing
 |-|-|
 | Ten wake words from held-out voices | 8 detected |
 | Four minutes of everyday speech | 1 false wake |
-| Four minutes of near misses ("Lucy Pan", "Lucy, Pat", "Suzy panic", "Lucy's bike") | 7 false wakes (6 at sensitivity 30, still 8 of 10 words) |
+| Four minutes of near misses (the name with "Pan", "Pat" or "'s bike", a similar name with "panic") | 7 false wakes (6 at sensitivity 30, still 8 of 10 words) |
 | Inference | 80 ms on its own task, 160 ms with the radio busy; a score every 192 ms |
 
 The near misses are the open problem: the model scores them 0.99, so the sensitivity cannot separate them and only

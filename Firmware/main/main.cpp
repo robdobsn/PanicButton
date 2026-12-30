@@ -29,7 +29,7 @@
 // power the board off: gpio_set_level(pin, 0) then gpio_hold_dis(pin)
 static constexpr gpio_num_t PANICBUTTON_POWER_EN_PIN = GPIO_NUM_42;
 
-// microSD over SPI (LucyPanic board, modified 2026-11-30: the socket's DAT3/CS is cut from GPIO26 - the PSRAM chip
+// microSD over SPI (PanicButton board, modified 2026-11-30: the socket's DAT3/CS is cut from GPIO26 - the PSRAM chip
 // select - and wired to GPIO1, test pad TP8). The board has no pull-ups on CMD (GPIO34, MOSI), DAT0 (GPIO35, MISO)
 // or DAT3 (GPIO1, CS), so the chip's internal pull-ups (about 45k) are enabled here before the file system starts
 // and again after it (the SPI driver reconfigures the pads). DAT3 high before the first command keeps the card in
@@ -84,7 +84,7 @@ extern "C" void app_main(void)
     deviceFactory.registerDevice("PanicButtonModes", PanicButtonModes::create);
 
 #ifdef PANICBUTTON_VOICE
-    // Register voice assist (LucyPanic only: the one component that sends microphone audio off the device, to
+    // Register voice assist (PanicButton only: the one component that sends microphone audio off the device, to
     // Home Assistant's speech to text - see PanicButtonVoice.h)
     deviceFactory.registerDevice("PanicButtonVoice", PanicButtonVoice::create);
 #endif

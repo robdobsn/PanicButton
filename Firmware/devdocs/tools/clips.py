@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make sound clips for the Lucy Panic Button (devdocs/panic-button-plan.md 5.3).
+"""Make sound clips for the Panic Button (devdocs/panic-button-plan.md 5.3).
 
 Clips are mono WAV files played by the synth device's "play" action; the firmware finds them by file name in its
 clip folders (the SD card's /sd/clips first, then /local/clips in flash). Flash clips are IMA ADPCM (16 kHz, 4 bits
@@ -37,7 +37,7 @@ import sys
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "systypes", "LucyPanic", "FSImage", "clips"))
+CLIPS_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "systypes", "PanicButton", "FSImage", "clips"))
 FS_BYTES = 0x160000
 BLOCK_BYTES = 1024          # IMA ADPCM block (2041 samples); the firmware's stream buffer holds 4096 samples
 

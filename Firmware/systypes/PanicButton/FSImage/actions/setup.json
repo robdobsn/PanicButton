@@ -1,6 +1,6 @@
 {
   "name": "setup",
-  "desc": "Very long press: a reminder that the set-up page is at http://lucypanic.local (or the LucyPanic Wi-Fi)",
+  "desc": "Very long press: a reminder that the set-up page is at http://panicbutton.local (or the PanicButton Wi-Fi)",
   "steps": [
     {"leds": {"pattern": "flash", "colour": "ffffff", "n": 3, "onMs": 200, "offMs": 200}},
     {"synth": {"instrument": "bell", "velocity": 90, "notes": [[72, 150], [76, 150], [79, 150], [84, 400]]}},

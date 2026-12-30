@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "http://lucypanic.local",
+    "target": "http://panicbutton.local",
     "changeOrigin": true
   }
 }

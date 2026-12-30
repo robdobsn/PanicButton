@@ -23,7 +23,7 @@
 // Actions can arrive from any task (scripts call the API from their own task),
 // so they're queued and applied in loop(): patterns run on the main task.
 //
-// Other boards (the Lucy Panic Button: 7 LEDs, three under each of the words
+// Other boards (the Panic Button: 7 LEDs, three under each of the words
 // DON'T and PANIC) configure their own segments. Every configured segment gets
 // an action of its name (a pattern by name), and a JSON command
 // ({"seg":"words","pattern":"Alternate","params":{...}}, {"seg":"dont","rgb":"ff0000"},

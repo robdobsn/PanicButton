@@ -5,7 +5,7 @@
 
 Needs AWS credentials where boto3 finds them (`aws login` with the AWS CLI v2, which is what needs the [crt] extra, or
 `aws configure`, or AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY) for an identity allowed to make IAM roles and Lambda functions. The first run creates: an IAM role
-(lucypanic-assist-role: logs, Transcribe, Polly, Bedrock invoke), the function (Python 3.12, 1024 MB, 30 s)
+(panicbutton-assist-role: logs, Transcribe, Polly, Bedrock invoke), the function (Python 3.12, 1024 MB, 30 s)
 and its Function URL (no AWS auth: the service checks X-Device-Key itself). Later runs update the code and settings.
 Without --key a new random key is made on the first deploy and kept across updates; the URL and the key are printed
 at the end, to be entered on the device's Voice tab.
@@ -14,7 +14,7 @@ Bedrock: the default model is Claude Haiku 4.5 through the `eu.` inference profi
 5.5, cheaper, once the account is allowed it). Anthropic models also need the account's one-off use case form:
 `aws bedrock put-use-case-for-model-access` (see the README) (Anthropic models need a profile id,
 not the bare model id, for on-demand calls). If a model fails, free-form questions get the tease, the button's own
-commands still work, and the reason is in the log: `aws logs tail /aws/lambda/lucypanic-assist --since 30m`.
+commands still work, and the reason is in the log: `aws logs tail /aws/lambda/panicbutton-assist --since 30m`.
 """
 import argparse
 import io
@@ -28,7 +28,7 @@ import time
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAME = "lucypanic-assist"
+NAME = os.environ.get("ASSIST_FUNCTION", "panicbutton-assist")      # the Lambda function (and its role) to make or update
 ROLE = NAME + "-role"
 POLICY = {
     "Version": "2012-10-17",
@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--model", help="Bedrock model id (default in handler.py)")
     ap.add_argument("--voice", help="Polly voice (default Arthur, en-GB)")
     ap.add_argument("--persona", help="extra lines for the model's instructions")
+    ap.add_argument("--wake-name", help="the name in the wake word, dropped from the start of requests (kept across updates)")
     ap.add_argument("--stt", choices=("transcribe", "stream", "deepgram", "groq"),
                     help="speech to text: transcribe (TranscribeAudio, the default), stream (Transcribe streaming), deepgram, groq")
     ap.add_argument("--deepgram-key", default=os.environ.get("DEEPGRAM_API_KEY"), help="Deepgram API key (default: DEEPGRAM_API_KEY)")
@@ -117,7 +118,7 @@ def main():
         role_arn = iam.get_role(RoleName=ROLE)["Role"]["Arn"]
     except ClientError:
         role_arn = iam.create_role(RoleName=ROLE, AssumeRolePolicyDocument=json.dumps(TRUST),
-                                   Description="Lucy Panic Button assistant service")["Role"]["Arn"]
+                                   Description="Panic Button assistant service")["Role"]["Arn"]
         iam.attach_role_policy(RoleName=ROLE, PolicyArn="arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole")
         print("created role", ROLE, "- waiting for it to propagate")
         time.sleep(12)
@@ -141,6 +142,8 @@ def main():
         env["ASSIST_VOICE"] = args.voice
     if args.persona is not None:
         env["ASSIST_PERSONA"] = args.persona
+    if args.wake_name is not None:
+        env["ASSIST_WAKE_NAME"] = args.wake_name
     if args.stt:
         env["ASSIST_STT"] = args.stt
     if args.deepgram_key:
@@ -164,7 +167,7 @@ def main():
             try:
                 lam.create_function(FunctionName=NAME, Runtime="python3.12", Role=role_arn, Handler="handler.lambda_handler",
                                     Code={"ZipFile": code}, Timeout=30, MemorySize=1024, Architectures=["x86_64"],
-                                    Environment={"Variables": env}, Description="Lucy Panic Button: speech, replies, the mode grammar")
+                                    Environment={"Variables": env}, Description="Panic Button: speech, replies, the mode grammar")
                 break
             except ClientError as e:
                 if "role" in str(e).lower() and attempt < 5:

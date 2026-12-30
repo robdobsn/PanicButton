@@ -4,7 +4,7 @@
 //
 // The PanicButton's microphone as a Raft device (static, created from
 // DevMan.Devices with "class": "PanicButtonMic"): the sound level (LevelMeter)
-// and the "Lucy Panic" wake word detector.
+// and the wake word detector.
 //
 // PRIVACY (non-negotiable): no audio ever leaves the device, through any route
 // (attributes, actions, REST, MicroPython, debug JSON or logs). Samples exist
@@ -16,9 +16,9 @@
 // uploaded, never the microphone, and reports scores only.
 // Any change to this device should be reviewed for this.
 //
-// The wake word (LucyPanic build, plan section 6.6): WakeWord.cpp runs on the
+// The wake word (PanicButton build, plan section 6.6): WakeWord.cpp runs on the
 // same blocks the level meter gets, on its own low-priority task; the model is a
-// file ("wakeModel", /local/wake/lucy_panic.kws) loaded a few seconds after
+// file ("wakeModel", /local/wake/wake_word.kws) loaded a few seconds after
 // boot and on "wakeReload". Settings "wake" and "wakeSens" are saved in NVS.
 //
 // Hardware: a TDK MMICT5837 PDM mic (CLK GPIO13, DATA GPIO12, left channel) on
@@ -168,7 +168,7 @@ private:
 
     // Wake word (main task owns the detector; the task gets a pointer under _lock). The model is a file in
     // LittleFS loaded once the file system is up; its buffers are in PSRAM
-    String _wakeModelPath = "/local/wake/lucy_panic.kws";
+    String _wakeModelPath = "/local/wake/wake_word.kws";
     uint32_t _wakeHoldoffFrames = 32;    // no detection for this many frames (16 ms) after the speaker stops
     panicbuttonmic::WakeWord* _pWake = nullptr;
     String _wakeLoadErr;

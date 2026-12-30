@@ -1,14 +1,14 @@
-# Plan: the "Lucy panic" button (modes, power, voice assist and home automation)
+# Plan: the panic button (modes, power, voice assist and home automation)
 
 **Status:** implemented in firmware on 2026-11-28 (phases P0-P5 written; see §12 for what is built and what is
 untested). Decisions answered 2026-11-25 (§1). **Revised 2026-12-02** (§13): the modes become a tree of sub-modes
 and variants chosen from a React web UI built by Raft's WebUI step (§4.2, §8), speech output gets a local-first
-path (§6.5) and speech input gains an on-device wake word, **"Lucy Panic"** (§6.6); phases P7-P10 in §10.
+path (§6.5) and speech input gains an on-device wake word, **a name and "Panic"** (§6.6); phases P7-P10 in §10.
 Decisions of the revision confirmed by Rob on 2026-12-02 (§13).
 
 This plan turns the PanicButton board into a self-contained novelty button: one big button, a speaker, the words DON'T and PANIC lit from
 behind, Wi-Fi, and a link to the home automation system at `https://home.example.com`. The device's hostname is
-`lucypanic`.
+`panicbutton`.
 
 **Sources:** the components in this project (`PanicButtonPower`, `PanicButtonLight`, `PanicButtonLEDs`, `PanicButtonSynth`, `PanicButtonMic`,
 `MainSysMod`), RaftCore 1.69.0 / RaftSysMods 1.33.0 / RaftWebServer 1.20.0 as pinned by
@@ -25,14 +25,14 @@ the server itself could not be identified from outside; this plan assumes Home A
 | Voice assist | Says "your wish is my command", listens for a request, then either does it (play a track on Spotify, turn the lights off, and so on, through the home automation) or says something like "nah, only teasing". |
 | Panic | Cycles through the panic actions from the random list. |
 | Party | Through the home automation: dim the lights in the current room, start an 80s rave track, turn on flashing lights if there are any. |
-| Web page | Hosted on the device, reached over Wi-Fi, for the home automation set-up. Hostname `lucypanic`. |
+| Web page | Hosted on the device, reached over Wi-Fi, for the home automation set-up. Hostname `panicbutton`. |
 
 ## 1. Decisions (answered 2026-11-25)
 
 1. **"The main button" is the plunger over IR3**, the thumb button, read by `PanicButtonLight` (`pressed` bit 2,
    `fallsWhenPressed`). The power button (GPIO8) stays the power button: short press switches on, long press
    switches off. **Confirmed.**
-2. **The lights are 7 LEDs, not the 14 of the PanicButton.** The Lucy Panic Button board has only the side LED (not
+2. **The lights are 7 LEDs, not the 14 the board was designed with.** This board has only the side LED (not
    visible to the user), three LEDs under the **DON'T** panel (LED1, LED2 and LED12, to be checked) and three under
    the **PANIC** panel (LED5, LED6 and LED7, to be checked). The centre LED and the rest of the ring are not fitted.
    So there is no ring and no centre: all light feedback is the two words (§4.4). The chain is wired side LED,
@@ -45,14 +45,14 @@ the server itself could not be identified from outside; this plan assumes Home A
    audio ever leaves the device (§6.3), confined to one component compiled in only for this build. **Accepted.**
 5. **Sound clips of copyrighted recordings** (Rick Astley, Dad's Army) are fine on this one-off personal device.
    They must not go into a product build or a public repository; §5.4 keeps them out of git. **Accepted.**
-6. **This is a separate build (SysType)** of the same project, `LucyPanic`, next to a hardware test build. It shares every
+6. **This is a separate build (SysType)** of the same project, `PanicButton`, next to a hardware test build. It shares every
    component and adds the mode engine, the home link and the voice component. The test build is not
    affected and its 10 / 20 minute auto-off stays. (Not asked; assumed.)
 
 ## 2. Architecture
 
 ```
-          plunger (IR3)            power button              web page (lucypanic.local)      HA (LAN or Cloudflare)
+          plunger (IR3)            power button              web page (panicbutton.local)      HA (LAN or Cloudflare)
                │                        │                      REST over Wi-Fi                     ▲   ▲
                ▼                        ▼                           │                              │   │
   PanicButtonLight ──pressed──►  PanicButtonModes (device "modes")  ◄─────────┘             HomeLink ────────┘   │
@@ -77,7 +77,7 @@ actions):
 | `HomeLink` | SysMod | One HTTPS client to HA on its own task; settings (URL, token, Cloudflare token, room, script names) in NVS; `home/...` REST for the web page; named value `online`. Calls HA *scripts* by name, so what "party" does is decided in HA (§7). |
 | `PanicButtonVoice` (`voice`) | static device | The voice-assist request: prompt, capture, STT, conversation, TTS, reply; LED feedback; a hard cap on capture time (§6). |
 | Web page | files in `FSImage` | Set-up and test page served by RaftWebServer from LittleFS (§8). |
-| `LucyPanic` SysType | config | Hostname, Wi-Fi, 30 minute idle-off, the modes and actions, HA script names (§9). |
+| `PanicButton` SysType | config | Hostname, Wi-Fi, 30 minute idle-off, the modes and actions, HA script names (§9). |
 
 **Why a C++ mode engine rather than MicroPython scripts:** the on-device MicroPython has no networking
 (`MICROPY_PY_NETWORK` is 0) and runs one script at a time with a start-up cost, and the button must respond at once
@@ -88,7 +88,7 @@ no firmware change. A sequence step can still run a MicroPython script for anyth
 
 `PanicButtonPower` already does most of this (already built). Changes:
 
-- **30 minutes on battery.** `idleOffS` 1800 and `idleOffConnS` 1800 in the LucyPanic SysType (the BLE-connected
+- **30 minutes on battery.** `idleOffS` 1800 and `idleOffConnS` 1800 in the PanicButton SysType (the BLE-connected
   figure too, so a phone left connected doesn't change the behaviour). On USB the board stays on, as now.
 - **"Activity" gains the plunger, the mode engine and the home link.** `checkActivity()` reads the light device's
   `pressed` named value as it reads the strip's `loc`; `PanicButtonModes` and `HomeLink` count as activity whenever they
@@ -100,7 +100,7 @@ no firmware change. A sequence step can still run a MicroPython script for anyth
   quieter hint. Both are ordinary actions in the sequence files, triggered by `PanicButtonModes` from the power device's
   `state`.
 - **Power button press switches back on.** This is hardware: the button enables the regulator and the bootloader
-  hook latches `POWER_EN`. Nothing to do except keep the bootloader hook in the LucyPanic build. While on, a short
+  hook latches `POWER_EN`. Nothing to do except keep the bootloader hook in the PanicButton build. While on, a short
   press of the power button does nothing (a long press switches off, as now). A 2 second press gives LED feedback
   (`pressPct` already exists for this; wire it to the words: DON'T, then PANIC, then both, as the press goes on).
 - **Battery life for 30 minutes of Wi-Fi.** Wi-Fi station mode with modem sleep is typically 30-60 mA average on the
@@ -123,7 +123,7 @@ no firmware change. A sequence step can still run a MicroPython script for anyth
     `lockRange` reads 100 fully pressed but an eccentric press reads lower (520-1280 mV against 2500-2600 mV up), so
     the threshold should be set from IR3's own span: about 45 press / 30 release. Add `pressThresh` and
     `releaseThresh` arrays (one per channel) to `PanicButtonLight`, keeping the scalar form.
-  - **Factory calibration of IR3** in the LucyPanic set-up: `autoRange`, press the button fully a few times,
+  - **Factory calibration of IR3** in the PanicButton set-up: `autoRange`, press the button fully a few times,
     `lockRange`. Saved in NVS already. The web page gets a "calibrate button" control that does this (§8).
   - **Daylight.** The reflected reading is lit minus dark, so steady ambient light cancels, but the receiver can
     saturate in direct sun (dark reading near the ADC ceiling). Report `amb0` on the web page; if it is a problem,
@@ -230,7 +230,7 @@ device action through `DeviceManager::sendDeviceAction`, the same path the dashb
 | `sadtrombone` | Clip or synth: wah wah wah waah (brass instrument, glides) | Dim blue, PANIC fading out last | no | Synth version is easy |
 | `siren` | Synth: air-raid siren rise and fall, 6 s | Alternate amber, speeding up and slowing with the pitch | no | |
 | `battery` | Clip or synth: "I need charging" | Both words red, 3 pulses | no | Run by the power state, not a press |
-| `partyon` / `partyoff` | Clip: short rave stab / "party's over" | Fast multicolour strobe, words alternating / fade out | **yes** | HA scripts `lucypanic_party_on` and `lucypanic_party_off` |
+| `partyon` / `partyoff` | Clip: short rave stab / "party's over" | Fast multicolour strobe, words alternating / fade out | **yes** | HA scripts `panicbutton_party_on` and `panicbutton_party_off` |
 | `cantreach` | Clip or synth: a flat buzz | Both words red, 2 flashes | no | When HA is needed and offline |
 
 ### 4.4 Lights: the two words
@@ -240,7 +240,7 @@ PanicButton becomes a two-word display, which is simpler and in some ways better
 
 #### 4.4.1 The LED chain (confirmed 2026-11-25)
 
-The Lucy board's chain runs side LED → LED1 → LED2 → LED12 → LED5 → LED6 → LED7, seven LEDs with the data wired
+This board's chain runs side LED → LED1 → LED2 → LED12 → LED5 → LED6 → LED7, seven LEDs with the data wired
 straight past the unpopulated positions. So the chain indices are:
 
 | Chain index | LED | Under |
@@ -255,16 +255,16 @@ brief says "I think"): `setLed` from the console, one LED at a time, before the 
 
 #### 4.4.2 `PanicButtonLEDs` changes
 
-- **Segments from config only.** The LucyPanic SysType defines `side`, `dont`, `panic` and `words` (the two words
+- **Segments from config only.** The PanicButton SysType defines `side`, `dont`, `panic` and `words` (the two words
   overlap `words`; `LEDPixels` allows overlapping segments, and the device stops a word's own pattern when a
   `words` pattern starts and the other way round). The PanicButton SysType keeps `ring` / `centre` / `side`.
 - **Segment names from config.** The device's `ring` / `centre` / `side` actions are hard-coded. Generalise to
   "pattern on a named segment" (`seg` action with the segment name in the map, or one action per configured
-  segment generated into the record), so the LucyPanic record offers `dont`, `panic` and `words` (both).
+  segment generated into the record), so the PanicButton record offers `dont`, `panic` and `words` (both).
 - **New patterns** (in `PanicButtonLEDPatterns.h`, each over the `words` segment of 6 pixels with a 3 / 3 split given
   in params): `Alternate` (DON'T then PANIC, `onMs`, colour), `Pulse` (both, n pulses, colour), `Beat` (a flash
   per beat at `rateMs`, colour cycling). `Flash`, `Breathe` and `Rainbow` already work on any segment. `Spin`,
-  `Gauge` and `Tilt` make no sense on two words and are left out of the LucyPanic record.
+  `Gauge` and `Tilt` make no sense on two words and are left out of the PanicButton record.
 - **The side LED** keeps showing the power state (charging, low battery, long press) as now, even though it is
   hidden: it is useful on the bench and costs nothing.
 - **Brightness.** Behind a diffusing panel the LEDs can run brighter than on the PanicButton's exposed ring; set
@@ -336,7 +336,7 @@ How the button can use them, in order of fit:
 
 1. **Party mode plays them through Home Assistant** (this is what the plan intends): the room speakers, full
    quality, nothing on the board. Copy the tracks (FLAC or MP3) into HA's `media` folder, or mount the OwnedMusic
-   share into HA's media dirs, and have `script.lucypanic_party_on` start a shuffled playlist on the media player
+   share into HA's media dirs, and have `script.panicbutton_party_on` start a shuffled playlist on the media player
    while the words strobe. The board only triggers it.
 2. **Short hooks on the board** for when HA is out of reach or for the random list: 16 kHz mono IMA ADPCM is 8 KB/s
    and about 1.15 MB of the file system is free, so roughly 140 s of music in total: eight hooks of 15 s, or all
@@ -347,7 +347,7 @@ How the button can use them, in order of fit:
 4. **microSD: on the modified board (2026-11-30).** As built, the v0.1 board's SD chip-select pin (GPIO26) is the
    PSRAM's chip select, so the slot could not be used. The board was then modified: the DAT3 trace is cut and wired
    to GPIO1 (TP8). CMD, DAT0 and DAT3 have no pull-ups on the board, so `main.cpp` enables the chip's internal ones
-   (about 45k) before the file system starts and again after it. The LucyPanic SysType mounts the card at `/sd`
+   (about 45k) before the file system starts and again after it. The PanicButton SysType mounts the card at `/sd`
    (`FileManager`: `SDEnabled`, CLK 33, MOSI 34, MISO 35, CS 1; `/local` stays the default file system). The synth's
    `play` action takes a path, so `{"play":"/sd/music/track.wav"}` plays a file from the card (WAV, PCM or IMA ADPCM;
    the synth resamples). The next board still moves the SD lines . Testing: see §12.
@@ -420,7 +420,7 @@ device and more code. Three REST calls are enough for press-to-talk, and the dev
 - Both words are red for the whole capture; a `listening` attribute is published; the capture cap is a compile-time
   constant; audio is sent only to the configured HA URL over TLS (or to a LAN address the owner chose); nothing is
   written to the file system.
-- The component is compiled only into the LucyPanic SysType (a `features.cmake` flag), so the test
+- The component is compiled only into the PanicButton SysType (a `features.cmake` flag), so the test
   firmware has no sample path at all.
 - The comment at the top of `PanicButtonMic.h` gets a paragraph pointing at this exception.
 
@@ -473,19 +473,19 @@ microWakeWord README):
 | Flash | A `model` partition, several hundred KB to about 1 MB for one wn9 word (check the file in esp-sr's `model/wakenet_model` before fixing the table) | None beyond the model file |
 | Maturity | Supported, benchmarked, used in production | "early release"; good results in ESPHome voice satellites |
 
-**Decision (Rob, 2026-12-02): the wake word is "Lucy Panic", so the engine is microWakeWord.** A custom word
+**Decision (Rob, 2026-12-02): the wake word is a name and "Panic", so the engine is microWakeWord.** A custom word
 from Espressif is a paid service with a corpus requirement, and the pre-trained words are the wrong words;
 microWakeWord trains a custom word for nothing from synthetic speech. Four syllables with distinct vowels
-("loo-see pan-ic") is a good wake word by the project's own guidance (three or more syllables, few common
+is a good wake word by the project's own guidance (three or more syllables, few common
 sub-words). What this means in practice:
 
 - **The model.** Trained with the microWakeWord notebooks (Google Colab is enough): Piper's sample generator
-  speaks "Lucy Panic" a few thousand times in many voices, speeds and pitches, mixed with room impulse responses
+  speaks the word a few thousand times in many voices, speeds and pitches, mixed with room impulse responses
   and background noise; the negative sets are the ones the notebook downloads. Output: one streaming `.tflite`
   model of roughly 50-150 KB and a small manifest with the probability cut-off and the sliding-window size. The
-  model is **a file in LittleFS** (`/local/wake/lucy_panic.tflite`), loaded into a PSRAM tensor arena at start,
+  model is **a file in LittleFS** (`/local/wake/wake_word.tflite`), loaded into a PSRAM tensor arena at start,
   so there is **no model partition** and a retrained word is a file upload, not a reflash. Spell the word in the
-  training phrase list as "lucy panic" and also "lucy, panic" and "loosey panic" so the generator's
+  training phrase list as it is written, with a comma, and as it sounds, so the generator's
   pronunciation covers how people say it.
 - **The runtime.** Espressif's `esp-tflite-micro` component (the IDF component registry) plus the TFLite Micro
   audio frontend (`microfrontend`: 40 log-mel features per 10 ms from a 30 ms window at 16 kHz), as ESPHome's
@@ -506,17 +506,17 @@ microWakeWord idea, with our own pipeline and runtime instead of its notebooks a
 toolchain for microWakeWord (pymicro-features, the sample generator) does not run on the Windows PC, esp-tflite-micro
 would add some 300 KB of code to the app slot, and an exact match between the PC's and the device's arithmetic was
 wanted. So, in `devdocs/tools/kws`: Piper (21 voices, ~700 speakers through libritts_r and vctk) and Polly (34
-voices, 3 engines, SSML pace and pitch) say "Lucy Panic" six ways and ~200 negatives (near misses, the button's
+voices, 3 engines, SSML pace and pitch) say the word six ways and ~200 negatives (near misses, the button's
 commands, everyday sentences); `train.py` makes every example on the fly (placement in a 1.6 s window, speed,
 synthetic reverb, noise or other speech at a random SNR, the mic's own few counts and DC offset, int16 rounding),
 trains a 8 k-weight depthwise-separable CNN on 100 x 40 log-mel frames (PyTorch, CPU, minutes per epoch), evaluates
-on held-out voices and on continuous negative speech (false accepts per hour), and exports `lucy_panic.kws`:
+on held-out voices and on continuous negative speech (false accepts per hour), and exports `wake_word.kws`:
 front-end parameters, the mel filterbank and the folded weights, ~34 KB. The runtime is `components/PanicButtonMic/WakeWord.cpp`:
 plain C++ (DC blocker, FFT, mel, log, the layers, the detection rule), no ESP dependency, its buffers in PSRAM
 (~350 KB: three activation buffers of 100 KB), fed from the mic's task as planned, paused while the speaker sounds;
 `test/WakeWordTest.cpp` runs it on a PC against the Python reference (scores agree to 1e-6), and on the device
 `{"wakeTest":"/local/x.wav"}` replays a file and writes the scores to `/local/wake_test.json`. The model file lives
-at `/local/wake/lucy_panic.kws`; the Voice tab has the switch, the sensitivity (0-100, 50 = the file's threshold),
+at `/local/wake/wake_word.kws`; the Voice tab has the switch, the sensitivity (0-100, 50 = the file's threshold),
 the score and the reload. `PanicButtonModes` polls the mic's `wake` count and starts a voice request (the ding clip as
 the prompt) in the voice sub-mode or when `wakeAlways` is configured.
 
@@ -526,9 +526,9 @@ words through the button (speech at 5-40 counts RMS; the path measured from the 
 at 1 kHz and is 20 dB down above 4 kHz). What closed the gap: recording the training clips through the button itself
 (`record_device.py`, 810 clips), training on them (`--extra`) with the measured path put on synthetic clips too
 (`device_eq.py`), 406 negative texts, the near misses listed three times, and a loss that weighs a false accept more
-than a miss. The model shipped in `FSImage/wake/lucy_panic.kws` (run 7; `devdocs/tools/kws/model_report.txt`) at the
+than a miss. The model shipped in `FSImage/wake/wake_word.kws` (run 7; `devdocs/tools/kws/model_report.txt`) at the
 default sensitivity: 8 of 10 held-out-voice words detected, 1 false wake in 4 minutes of everyday speech, 7 in 4
-minutes of near misses ("Lucy Pan", "Lucy, Pat", "Suzy panic": scored 0.99, so the threshold does not separate them;
+minutes of near misses (the name with "Pan" or "Pat", a similar name with "panic": scored 0.99, so the threshold does not separate them;
 only more such negatives will). Inference 80 ms on its own task (160 ms with the radio busy), a score every 192 ms,
 mic task load 7 %. Open: Rob's own voice from 2 m (the P10 gate), an hour of real television, and the near misses.
 
@@ -624,7 +624,7 @@ system would go. `homeReady()` (HA online, or a webhook with no HA) gates the `h
 `home.ready`. The rest of this section describes the HA route, which stays for Rob's own house.
 
 **Scenes as well as scripts (revised 2026-12-02).** Party variants (§4.2) name an HA *scene* or *script*
-directly: `"home": {"scene": "scene.lounge_rave"}` or `"home": {"script": "script.lucypanic_party_on"}`.
+directly: `"home": {"scene": "scene.lounge_rave"}` or `"home": {"script": "script.panicbutton_party_on"}`.
 `HomeLink` gains a `home/scenes` list (the template API, like `home/scripts`) and `scene.turn_on` through
 `/api/services/scene/turn_on`; the web UI offers both lists as pickers when HA is online. Restoring the room after
 a party stays an HA script's job (`scene.create` on the way in), since the device cannot see the room's state.
@@ -637,10 +637,10 @@ in HA (names configurable on the device's web page):
 
 | HA script | Does |
 |-|-|
-| `script.lucypanic_party_on` | Dim the room's lights to 20 % in a colour, start the party playlist on the room's speaker (Spotify through `media_player.play_media` or a playlist entity), turn on any disco/strobe lights, remember the previous light state (`scene.create`) |
-| `script.lucypanic_party_off` | Restore the scene, stop the music, lights back to normal |
-| `script.lucypanic_lights_off` | Lights off in the room (a voice shortcut) |
-| `script.lucypanic_pressed` | Optional: called on every press with `mode` and `action` as fields, so HA can log or react (an automation that plays the clip on the house speakers too) |
+| `script.panicbutton_party_on` | Dim the room's lights to 20 % in a colour, start the party playlist on the room's speaker (Spotify through `media_player.play_media` or a playlist entity), turn on any disco/strobe lights, remember the previous light state (`scene.create`) |
+| `script.panicbutton_party_off` | Restore the scene, stop the music, lights back to normal |
+| `script.panicbutton_lights_off` | Lights off in the room (a voice shortcut) |
+| `script.panicbutton_pressed` | Optional: called on every press with `mode` and `action` as fields, so HA can log or react (an automation that plays the clip on the house speakers too) |
 
 Voice requests go to HA's Assist (§6), which needs an Assist pipeline set up in HA: STT (Whisper via the Wyoming
 add-on or HA Cloud), a conversation agent, TTS (Piper). The device only needs the names of the STT provider,
@@ -678,7 +678,7 @@ built by the WebUI step that Raft already has, so the UI can grow into the mode 
 DOM code. How that step works (read from `RaftBootstrapPhase2.cmake` and `scripts/GenWebUI.py` in RaftCore,
 2026-12-02):
 
-- `set(UI_SOURCE_PATH "../LucyPanic/WebUI")` in **`systypes/LucyPanic/features.cmake`** (not Common, so the
+- `set(UI_SOURCE_PATH "../PanicButton/WebUI")` in **`systypes/PanicButton/features.cmake`** (not Common, so the
   test build is untouched). The path is relative to the SysType folder. The folder must hold a
   `package.json` or the build stops.
 - At build time (inside the `raftbuilder` Docker image, which has Node 20) a `WebUI` target runs `GenWebUI.py`:
@@ -690,7 +690,7 @@ DOM code. How that step works (read from `RaftBootstrapPhase2.cmake` and `script
   `touch CMakeLists.txt`. `npm install` runs every time the UI is rebuilt (the flag that skips it is inverted in
   the script), so a UI rebuild adds about a minute and needs the network.
 - **Development loop without flashing:** `npm start` runs Parcel's dev server with a `.proxyrc.json` forwarding
-  `/api` and `/ws` to `http://lucypanic.local`, so the UI is developed in a desktop browser against the live
+  `/api` and `/ws` to `http://panicbutton.local`, so the UI is developed in a desktop browser against the live
   board and only flashed when done.
 
 **The app:** TypeScript, React 18, Parcel 2 with `@parcel/transformer-typescript-tsc`, `"build": "parcel build
@@ -699,7 +699,7 @@ with no internet), no UI framework beyond a small CSS file (hand-written, dark, 
 with `fetch('/api/...')` against the endpoints below and polls `modes/status` and `home/status` once a second
 while the tab is visible; `@robdobsn/raftjs` and the WebSocket are not used in this revision (polling is enough for
 a control page and keeps the bundle small). Target bundle: under 200 KB gzipped (React alone is ~45 KB gzipped;
-the example apps in the Raft repos come to 150-250 KB with chart.js, which this does not use). The LucyPanic
+the example apps in the Raft repos come to 150-250 KB with chart.js, which this does not use). The PanicButton
 file system partition has 1.1 MB free, so size is not the constraint; load time over the access point is.
 
 ### 8.2 What it shows (revised 2026-12-02)
@@ -726,21 +726,21 @@ One page, a tab bar at the bottom on a phone and at the side on a desktop:
   through Raft's existing `w/` REST), firmware version, free internal RAM and PSRAM (`sysman`), restart, a log
   tail.
 
-The Mode tab is the one that matters: anyone in the house should be able to open `lucypanic.local` on a phone and
+The Mode tab is the one that matters: anyone in the house should be able to open `panicbutton.local` on a phone and
 choose what the button does in under ten seconds.
 
-### 8.3 Finding it: `lucypanic.local`
+### 8.3 Finding it: `panicbutton.local`
 
 The web UI needs the device on the Wi-Fi, which is now a requirement rather than a convenience: the mode tree is
 chosen there. The AP set-up flow below is therefore the first thing a new owner meets, and the React bundle must
 load over the access point (hence the size target in §8.1).
 
 The hostname comes from the NetMan config (`defaultHostname`, or the friendly name set with `friendlyname`) and
-mDNS is on by default, so `http://lucypanic.local` works on Macs, iPhones and Windows 10+; Android needs the IP, which
+mDNS is on by default, so `http://panicbutton.local` works on Macs, iPhones and Windows 10+; Android needs the IP, which
 the device can speak on a very long press (the digits as a clip per digit, or shown on the web page of whichever
 device last connected). **First set-up without Wi-Fi:** the 8 s press (§4.1) starts the access point
-`LucyPanic` (NetMan `wifiAPEn` on demand) with a captive page for the SSID and password; the device says "join the
-LucyPanic Wi-Fi" (clip). Check that RaftCore's `NetworkSystem` supports switching AP on at run time; otherwise the
+`PanicButton` (NetMan `wifiAPEn` on demand) with a captive page for the SSID and password; the device says "join the
+PanicButton Wi-Fi" (clip). Check that RaftCore's `NetworkSystem` supports switching AP on at run time; otherwise the
 AP is on whenever the station is not connected.
 
 ### 8.4 Security
@@ -748,10 +748,10 @@ AP is on whenever the station is not connected.
 The page has no login: anyone on the Wi-Fi can press the button remotely and change settings, but cannot read the
 HA token. For a home device that is acceptable; note it on the page. Do not expose the device through the router.
 
-## 9. The `LucyPanic` SysType
+## 9. The `PanicButton` SysType
 
-`systypes/LucyPanic/` with: `SysTypeName` `LucyPanic`; NetMan `defaultHostname`
-`lucypanic`, station on; power `idleOffS` 1800, `idleOffConnS` 1800, `criticalOffS` 60; light per-channel
+`systypes/PanicButton/` with: `SysTypeName` `PanicButton`; NetMan `defaultHostname`
+`panicbutton`, station on; power `idleOffS` 1800, `idleOffConnS` 1800, `criticalOffS` 60; light per-channel
 thresholds; the LED strip with `num` 7 and the segments `side` (start 0, num 1), `dont` (1, 3), `panic` (4, 3)
 and `words` (1, 6) from §4.4.1; the `modes`, `voice` devices and `HomeLink` SysMod; the partition table of §5.2; `features.cmake` with
 the voice flag and the certificate bundle. Sketch of the additions:
@@ -776,17 +776,17 @@ the voice flag and the certificate bundle. Sketch of the additions:
 
 | # | Work | Done when |
 |-|-|-|
-| P0 | **Groundwork.** Confirm which word each LED run sits under (§4.4.1); fix the reboot seen when the tune switched instruments (PR #8's open issue); check the latest RaftCore (1.69.0, LED fix) builds; new partition table; `LucyPanic` SysType building and running the existing devices with the hostname `lucypanic` on the home Wi-Fi | All 7 LEDs light from `setLed`; `lucypanic.local` answers; no reboot through `tune.py` ten times |
+| P0 | **Groundwork.** Confirm which word each LED run sits under (§4.4.1); fix the reboot seen when the tune switched instruments (PR #8's open issue); check the latest RaftCore (1.69.0, LED fix) builds; new partition table; `PanicButton` SysType building and running the existing devices with the hostname `panicbutton` on the home Wi-Fi | All 7 LEDs light from `setLed`; `panicbutton.local` answers; no reboot through `tune.py` ten times |
 | P1 | **Button and words.** Per-channel thresholds in `PanicButtonLight`; IR3 calibration; `PanicButtonLEDs` named segments from config and the `Alternate` / `Pulse` / `Beat` patterns (§4.4.2); `PanicButtonModes` with gestures, modes, NVS, announcements on the synth and the words; `random` and `panic` lists with synth-only actions (klaxon, siren, red alert, sad trombone, chime); power activity from the plunger; the 30 minute idle-off and the `battery` action | 50 presses in a row detected with no misses or doubles, including eccentric presses; double press changes mode; off after 30 idle minutes on battery; battery action then off at critical |
 | P2 | **Clips.** ADPCM in the stream reader; `play` / `stopClip`; `clips.py`; the first clips (Rick Roll, Dive, Dad's Army, prompts); `.gitignore` | Each clip plays cleanly from the file system while notes sound; a 15 s clip has no drop-outs with the LEDs running |
 | P3 | **Web page.** Status, modes, try-it, button set-up, Wi-Fi, clip upload | Everything in §8.2 except the HA section works from a phone on the LAN |
 | P4 | **Home link.** `HomeLink` with settings, task, `online`, `home/...` REST; the HA scripts; `party` mode; the HA section of the page; Cloudflare service token path tried | Party on and off from the button changes the room's lights and music; unplugging HA gives "can't reach the house", not a hang |
 | P5 | **Voice.** Mic suspend/resume; `PanicButtonVoice` capture to PSRAM; STT, conversation, fixed-clip replies; then TTS streaming | "Turn the kitchen lights off" works end to end; nonsense gets the tease; a press cancels; reply within 5 s; review of the privacy exception by someone other than its author |
 | P6 | **Polish.** Spoken IP, AP set-up flow, battery measurement over a day, volume and clip levels matched, more actions | A full day's use on battery; set-up from scratch by someone else using only the page |
-| P7 | **React web UI** (§8). `WebUI/` with Parcel + React + TypeScript, `UI_SOURCE_PATH` in the LucyPanic `features.cmake`, `.proxyrc.json` dev loop; the Mode, Device and Button tabs first against the existing REST, the old `index.html` removed; then Home, Sounds, Voice | Built by `raft build --docker` into `fs.bin` under 200 KB gzipped; loads over the access point on a phone; every control on the old page has a home on the new one |
+| P7 | **React web UI** (§8). `WebUI/` with Parcel + React + TypeScript, `UI_SOURCE_PATH` in the PanicButton `features.cmake`, `.proxyrc.json` dev loop; the Mode, Device and Button tabs first against the existing REST, the old `index.html` removed; then Home, Sounds, Voice | Built by `raft build --docker` into `fs.bin` under 200 KB gzipped; loads over the access point on a phone; every control on the old page has a home on the new one |
 | P8 | **Mode tree** (§4.2). `submode` / `variant` keys in the action files, the three sub-mode kinds, the selection state in NVS, shuffled random cycle, `modes/tree` and `modes/select`, the `fun` sub-mode, party as one variant file with `on` / `off`, HA scenes in `HomeLink`; migration from the SysType lists | Choosing a sub-mode or pinning a variant on the phone changes what the next press does within a second; Random plays every enabled variant once before repeating; a party variant switch while on runs the old variant's off first |
 | P9 | **Speech output** (§6.5). Fixed phrases as pre-made clips per voice (`clips.py tts` batch from a phrase list), HTTP source in the stream reader so TTS plays without a flash write, the `/sd/tts` cache | A reply from HA starts playing within 1 s of the text arriving; the same phrase again plays with HA unplugged; no `tts.wav` writes to flash |
-| P10 | **Wake word "Lucy Panic"** (§6.6). Step 1: train the microWakeWord model in Colab and test it on a PC against recordings of the household saying it (and not saying it); step 2: `PanicButtonMic` (esp-tflite-micro + microfrontend, ESPHome's streaming model ported) fed from `PanicButtonMic`'s capture task, the model file in LittleFS, the earcon, `wakeAlways`, mute, the Voice tab controls; step 3 (only if step 1 or 2 disappoints): WakeNet9 "Hi, ESP" with a `model` partition. **Done 2026-12-08 with our own pipeline and runtime (§6.6 "as built"): detector in `PanicButtonMic/WakeWord.cpp`, training in `devdocs/tools/kws`, model in `FSImage/wake`, the Voice tab's switch/sensitivity/score, the ding; 8 of 10 words and 1 false wake in 4 min of everyday speech from the PC speaker. Not yet: mute by long press, the household's voices, the TV hour** | Saying the word from 2 m in a quiet room starts a request 9 times in 10; no false wake in an hour of TV; no wake from the device's own clips; internal RAM minimum stays above 40 KB; a retrained model is a file upload |
+| P10 | **Wake word** (§6.6). Step 1: train the microWakeWord model in Colab and test it on a PC against recordings of the household saying it (and not saying it); step 2: `PanicButtonMic` (esp-tflite-micro + microfrontend, ESPHome's streaming model ported) fed from `PanicButtonMic`'s capture task, the model file in LittleFS, the earcon, `wakeAlways`, mute, the Voice tab controls; step 3 (only if step 1 or 2 disappoints): WakeNet9 "Hi, ESP" with a `model` partition. **Done 2026-12-08 with our own pipeline and runtime (§6.6 "as built"): detector in `PanicButtonMic/WakeWord.cpp`, training in `devdocs/tools/kws`, model in `FSImage/wake`, the Voice tab's switch/sensitivity/score, the ding; 8 of 10 words and 1 false wake in 4 min of everyday speech from the PC speaker. Not yet: mute by long press, the household's voices, the TV hour** | Saying the word from 2 m in a quiet room starts a request 9 times in 10; no false wake in an hour of TV; no wake from the device's own clips; internal RAM minimum stays above 40 KB; a retrained model is a file upload |
 | P11 | **Changing modes by voice** (§14) and **voice without HA** (§6.7). Done 2026-12-05: the assistant service (`Cloud/assist`: Transcribe, the grammar, Bedrock, Polly; Lambda or `local_server.py`), the device's `assistUrl` / `assistKey`, the one-POST flow, intents into the mode engine, the webhook for homes without HA, `home/probe`, `sendFile`, the Voice tab. Deployed 2026-12-05 (`aws login` + `uv run --with "boto3[crt]" python deploy.py`). Model: Claude Haiku 4.5 through the `eu.` inference profile (a bare model id is refused on demand; Haiku 5.5 is not available to the account; the one-off Anthropic use case form submitted by API, all 2026-12-05). **2026-12-07:** the first real-speech test found two faults: the voice clips (`wish`, `pardon`, `tease`, `done`, `cantreach`, `battery`, `setup`) had never been made, so a press was silent (now Piper clips, committed), and the capture's level measure included the PDM mic's DC offset (noise floor ~730 counts, speech at a normal distance adds ~100), so nothing ever counted as speech. Fixed by a DC blocker in the capture (settled through the mic's warm-up blocks, or its own step inflates the floor), a floor minimum of 4 counts instead of 30 (the mic's PCM is small: a quiet room is 1-3 counts RMS, speech across a desk 15-60; `floorMin`), the floor as the quietest of the first blocks rather than their average (the prompt clip's tail is in the first ones), start/end ratios 3 and 1.5, and gain normalisation of the recording before it is sent (`gainTarget` 12000, at most x60), with floor, peak and level in `modes/status` for checking. Proved with the PC's speakers playing the question at the button: heard, answered, spoken, three runs out of three (2026-12-07). Moods added (§6.7). Left: a spoken test by Rob, keeping the TLS connection between the two calls | Every phrase in the §14.3 table changes the mode and is confirmed by the spoken name; "turn the party lights on" reaches the model unchanged; no wrong mode from 20 ordinary household requests; the grammar's phrase test passes (49 phrases, 2026-12-05) |
 
 P7 comes before P8 because the tree is pointless without a way to pick from it, and the UI's first tabs need only
@@ -829,11 +829,11 @@ HA side being set up (Assist pipeline, scripts), which can be done any time.
 
 ## 12. Implementation status (2026-11-28, updated 2026-12-03)
 
-Everything below is written and builds as the `LucyPanic` SysType (`raft build --docker -s LucyPanic`), and has
-been flashed to the Lucy board over USB (2026-11-28). **Seen working on the board:** all seven devices created;
+Everything below is written and builds as the `PanicButton` SysType (`raft build --docker -s PanicButton`), and has
+been flashed to the button's board over USB (2026-11-28). **Seen working on the board:** all seven devices created;
 the 14 action files load (a few seconds after boot, once the file system mounts); actions run through the
 sequencer (`redalert`, `keepcalm`) with the synth and the words' patterns; the `modes`, `home` and `devman` REST
-calls answer; hostname `lucypanic` (set with `friendlyname/lucypanic`); internal heap 54 KB free with 39 KB minimum
+calls answer; hostname `panicbutton` (set with `friendlyname/panicbutton`); internal heap 54 KB free with 39 KB minimum
 after `CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096`. **Fixed on the board:** the HomeLink task starved the idle task
 (task watchdog) until it slept when idle; REST endpoint names must be single words; type records are captured at
 setup, so `run` and `play` are numeric actions and names go through `devman/cmdjson`; IR1/IR2 saturate inside the
@@ -887,19 +887,19 @@ range for IR3 is then 0-0 and must be cleared once the lid is back.
 
 | Piece | Where | Built | Notes |
 |-|-|-|-|
-| `LucyPanic` SysType | `systypes/LucyPanic/` | yes | Hostname `lucypanic`, station + access point `LucyPanic` (so the set-up page is reachable with no home Wi-Fi), 30 min idle-off, `criticalOffS` 60, LED segments `side` / `dont` / `panic` / `words`, the three new devices. Partition table: app 2.5 MB, file system 1.375 MB. The certificate bundle is the common-roots set. |
+| `PanicButton` SysType | `systypes/PanicButton/` | yes | Hostname `panicbutton`, station + access point `PanicButton` (so the set-up page is reachable with no home Wi-Fi), 30 min idle-off, `criticalOffS` 60, LED segments `side` / `dont` / `panic` / `words`, the three new devices. Partition table: app 2.5 MB, file system 1.375 MB. The certificate bundle is the common-roots set. |
 | Per-sensor thresholds | `PanicButtonLight` | yes | `pressThresh` / `releaseThresh` take a number or an array; actions `pressThreshCh`, `releaseThreshCh`. IR3 at 45 / 30 in the SysType. |
 | LED segments and patterns | `PanicButtonLEDs`, `PanicButtonLEDPatterns.h` | yes | Any configured segment gets a pattern action of its name; a JSON command carries pattern parameters (`{"seg":"words","pattern":"Alternate","params":{...}}`, `rgb`, `off`); patterns `Alternate` (the two words in turn) and `Beat`; `pulse` (three flashes); the long press fills the words when there is no ring; `off` and `setAll` cover every segment but the side LED. |
 | Clips | `PanicButtonSynth`, `ESP32Synth` | yes | WAV files in `/local/clips` on a reserved voice: actions `play` (a map of the clip names) and `stopClip`, attributes `clip` and `clipMs`; IMA ADPCM decoding added to the engine's stream reader (mono, blocks up to 2 KB; the ring buffer is now 4096 samples); `playClipPath` for the voice reply. |
 | Mode engine | `components/PanicButtonModes` | yes (tree: P8, 2026-12-03) | Gestures from `light.pressed`; the selector (random or a sub-mode) and the tree of sub-modes built from the action files' `submode` keys (kinds one-shot / toggle / request from the files; `voice` built in); selection state in NVS (`mode`, the toggle variant on, pins, disabled variants, weights, cycle flags); random as a shuffled, weighted bag (each variant once before repeats; never the same twice running); per-sub-mode cycle-in-order or bag; pinning; REST `modes/tree` and `modes/select` (GET with `mode=`, `pin=<submode>:<variant>`, `en=`/`w=`/`cycle=`/`all=` with `v=`); the old `random` / `panic` config lists only seed weights and the panic order; white-only lights; low-battery and critical actions; the sequencer with `play`, `synth` (notes with glides, chords, repeat), `leds`, `home`, `wait`, `say`, `script`, `stopAll` steps; REST `modes/status` and `modes/actions` for the page. |
-| Action files | `systypes/LucyPanic/FSImage/actions/` | yes (41 files, 2026-12-03) | Every variant carries `submode`, `variant` (title) and optionally `ord` / `w`: panic (dive, klaxon, redalert, siren, keepcalm, divehorn, dolphin, subalarm, submarine), party (one toggle file `party` with `on` / `off`, replacing partyon / partyoff), fun (dadsarmy, dontpanic2, rickroll, rickroll_synth, sadtrombone and the Monty Python clips), cars (lightsout, f1car, v10, fernando, boxbox, hulkenberg, vanzini); roles battery, lowbatt, cantreach, setup. Lights white only. Originally: rickroll (clip) and rickroll_synth (chip-tune), dive, dadsarmy (clip), keepcalm, redalert, sadtrombone, siren, battery, lowbatt, partyon, partyoff, cantreach, setup. Actions that need a missing clip are left out of the lists. |
+| Action files | `systypes/PanicButton/FSImage/actions/` | yes (41 files, 2026-12-03) | Every variant carries `submode`, `variant` (title) and optionally `ord` / `w`: panic (dive, klaxon, redalert, siren, keepcalm, divehorn, dolphin, subalarm, submarine), party (one toggle file `party` with `on` / `off`, replacing partyon / partyoff), fun (dadsarmy, dontpanic2, rickroll, rickroll_synth, sadtrombone and the Monty Python clips), cars (lightsout, f1car, v10, fernando, boxbox, hulkenberg, vanzini); roles battery, lowbatt, cantreach, setup. Lights white only. Originally: rickroll (clip) and rickroll_synth (chip-tune), dive, dadsarmy (clip), keepcalm, redalert, sadtrombone, siren, battery, lowbatt, partyon, partyoff, cantreach, setup. Actions that need a missing clip are left out of the lists. |
 | Home Assistant link | `components/HomeLink` | yes | HTTP(S) on its own task, settings in NVS (token write-only), scripts by key, online poll, Cloudflare service token headers, REST for the page. |
 | Voice assist | `components/PanicButtonVoice` | yes | Prompt, mic handover (`PanicButtonMic::suspend` / `resume`), capture to PSRAM with a noise-floor VAD, `/api/stt/<provider>`, `/api/conversation/process`, `/api/tts_get_url` + download to `/local/tts.wav` and play; tease on an error reply or by `teasePct`; words red while listening. Compiled in only with `PANICBUTTON_VOICE`. **2026-12-05:** two backends: the assistant service (§6.7: one POST to `/assist`, the intent to the mode engine, the reply from `/tts`) when `assistUrl` is set, else HA; `askFile` / `{"sendFile"}` to send a WAV from the file system instead of recording; result 8 = a command for the button was done; `heard` / `intent` in `modes/status`. Tested on the board against `local_server.py --mock` (2026-12-05). |
-| Assistant service | `Cloud/assist` | yes, deployed 2026-12-05 (Lambda `lucypanic-assist`, eu-west-2; the board's send-a-file test ran against it: 4.5 s to the intent, 4 s more for the spoken reply) | `handler.py` (routes `/health`, `/assist`, `/tts`, `/webhook`; Transcribe streaming, `grammar.py`, Bedrock converse, Polly), `deploy.py` (boto3: role, Lambda, Function URL, device key), `local_server.py` (the same handler on any machine; `--mock` for firmware tests without AWS), `test_grammar.py` (49 phrases), `test_assist.py` (a client). `HomeLink` settings `assistUrl`, `assistKey`, `webhook`; `home/probe`; `homeReady()`; the webhook route for `callScript`. |
+| Assistant service | `Cloud/assist` | yes, deployed 2026-12-05 (Lambda `panicbutton-assist`, eu-west-2; the board's send-a-file test ran against it: 4.5 s to the intent, 4 s more for the spoken reply) | `handler.py` (routes `/health`, `/assist`, `/tts`, `/webhook`; Transcribe streaming, `grammar.py`, Bedrock converse, Polly), `deploy.py` (boto3: role, Lambda, Function URL, device key), `local_server.py` (the same handler on any machine; `--mock` for firmware tests without AWS), `test_grammar.py` (49 phrases), `test_assist.py` (a client). `HomeLink` settings `assistUrl`, `assistKey`, `webhook`; `home/probe`; `homeReady()`; the webhook route for `callScript`. |
 | Microphone | `PanicButtonMic` | yes (tested 2026-12-03) | Levels only (no audio path out, §6.3). `modes/status` carries a `mic` block (`on`, `spk`, `level`, `peak`, `clip`, `loadPct` and the wake word's values) for the page. |
 | Power | `PanicButtonPower` | yes | Activity from the plunger (`light.pressed`) and the mode engine (`modes.busy`). |
-| Web UI | `systypes/LucyPanic/WebUI/` | yes (P7, 2026-12-02) | React 18 + TypeScript + Parcel 2, built by Raft's WebUI step (`UI_SOURCE_PATH` in the LucyPanic `features.cmake`) into `fs.bin` as `index.html.gz` + one JS and one CSS bundle, 56 KB gzipped in all. Tabs: Mode (selector, running bar, press / next / stop, volume, the actions grouped by the panic, random and party lists with Try), Voice (state, ask / cancel, tease %, the HA pipeline names, a wake-word placeholder), Home (settings, scripts with the HA picker, tests), Sounds (the microphone live: level bars, pitch, centroid, octave bands, events, loud / clap settings and a speaker self-test, added 2026-12-03; clips on card and flash, music on the card with a start / end / fade tester, upload to any of the three folders, which now rescans the clip folders), Button (live reading, calibration, thresholds), Device (power, Wi-Fi join, firmware, restart, log). Polls `modes/status` once a second while visible. Replaces the plain `FSImage/index.html` (removed). Verified served gzipped by the board on build 32; layout checked on build 34 with `devdocs/tools/webui_shots.py` (Playwright driving the PC's Chrome at phone and desktop sizes: no overflow, no console errors); Mode tab rebuilt on 2026-12-03 for the tree: the selector shows every sub-mode with its on-count, each sub-mode card lists its variants with an on/off switch, weight, Only/All (pin) and Try (On/Off for party), plus In order / Shuffled and All on / All off; every change goes through `modes/select`. |
-| Repo and build | `PanicButton/Firmware/` | yes | One SysType, `LucyPanic`. No MicroPython in this build. |
+| Web UI | `systypes/PanicButton/WebUI/` | yes (P7, 2026-12-02) | React 18 + TypeScript + Parcel 2, built by Raft's WebUI step (`UI_SOURCE_PATH` in the PanicButton `features.cmake`) into `fs.bin` as `index.html.gz` + one JS and one CSS bundle, 56 KB gzipped in all. Tabs: Mode (selector, running bar, press / next / stop, volume, the actions grouped by the panic, random and party lists with Try), Voice (state, ask / cancel, tease %, the HA pipeline names, a wake-word placeholder), Home (settings, scripts with the HA picker, tests), Sounds (the microphone live: level bars, pitch, centroid, octave bands, events, loud / clap settings and a speaker self-test, added 2026-12-03; clips on card and flash, music on the card with a start / end / fade tester, upload to any of the three folders, which now rescans the clip folders), Button (live reading, calibration, thresholds), Device (power, Wi-Fi join, firmware, restart, log). Polls `modes/status` once a second while visible. Replaces the plain `FSImage/index.html` (removed). Verified served gzipped by the board on build 32; layout checked on build 34 with `devdocs/tools/webui_shots.py` (Playwright driving the PC's Chrome at phone and desktop sizes: no overflow, no console errors); Mode tab rebuilt on 2026-12-03 for the tree: the selector shows every sub-mode with its on-count, each sub-mode card lists its variants with an on/off switch, weight, Only/All (pin) and Try (On/Off for party), plus In order / Shuffled and All on / All off; every change goes through `modes/select`. |
+| Repo and build | `PanicButton/Firmware/` | yes | One SysType, `PanicButton`. No MicroPython in this build. |
 | Dice mode | `PanicButtonModes` (`KIND_DICE`) | yes (2026-12-03) | A built-in sub-mode like voice: random never rolls the dice; the double press reaches it after voice (2026-12-12; until then it was chosen from the Mode tab or by voice only). A press (or the page's Roll, `{"roll":1}`) plays the `diceroll` clip (dice on wood, in flash; a chip-tune rattle if it is missing) while the words flicker, then for each die flashes the words its number of times while the number is spoken from the clips `one`..`six` (Piper speech in flash, committed; the last die after an `and`). Without the clips each die is counted out on the bell. How many dice (1-6) is `modes/select?dice=N`, kept in NVS; `modes/status` and `modes/tree` carry `dice: {n, last[]}` and the page shows the faces and the total. |
 | Clip tool | `devdocs/tools/clips.py` | yes | `add` (trim, normalise, ADPCM), `tts` (from HA), `list`, `check`. Clips are git-ignored. |
 
@@ -907,7 +907,7 @@ range for IR3 is then 0-0 and must be cleared once the lid is back.
 double-press and long-press timings in the hand; the reboot seen during `tune.py` (PR #8) under the new actions;
 the clips' levels against the synth's.
 
-**Not done:** the HA side (the scripts `lucypanic_party_on` / `_off`, an Assist pipeline, Piper TTS); the clips
+**Not done:** the HA side (the scripts `panicbutton_party_on` / `_off`, an Assist pipeline, Piper TTS); the clips
 themselves (made on the owner's machine with `clips.py`); speaking the IP address (the `setup` action plays a
 reminder clip instead); a privacy review of `PanicButtonVoice` by someone other than its author.
 
@@ -932,10 +932,10 @@ device idles with 98 KB internal free (56 KB minimum) and 1.63 MB of PSRAM free,
 and the internal minimum should stay above 40 KB (P10's gate). The web UI costs the device nothing at run time
 beyond the web server's existing connections. The TTS cache is on the card.
 
-**Decisions of this revision (confirmed by Rob, 2026-12-02):** the wake word is **"Lucy Panic"**, trained with
+**Decisions of this revision (confirmed by Rob, 2026-12-02):** the wake word is **a name and "Panic"**, trained with
 microWakeWord, so the engine choice follows from the word; sub-modes `panic`, `party`, `fun`, `voice`; `random` as
 a shuffled cycle rather than independent draws; voice variants excluded from random unless marked; wake word off
-until enabled in the UI; polling rather than WebSocket in the UI; MicroPython dropped from the LucyPanic build.
+until enabled in the UI; polling rather than WebSocket in the UI; MicroPython dropped from the PanicButton build.
 
 
 ## 14. Changing modes by voice (plan of 2026-12-04)
@@ -949,7 +949,7 @@ this section is the plan as written.
 
 Today the mode is chosen by the double press (random, then each sub-mode in turn) or from the web page. The aim
 here is to say it instead: in the voice sub-mode, press and say "party mode"; later, with the wake word (§6.6),
-"Lucy Panic, car mode" from across the room. The device switches, says the mode's name, and the words settle into
+the wake word and "car mode" from across the room. The device switches, says the mode's name, and the words settle into
 that mode's idle pattern.
 
 ### 14.1 Where the words get understood: three options
@@ -993,7 +993,7 @@ without touching the mode logic.
 
 ### 14.3 What is understood (the grammar)
 
-Normalise first: lower case, punctuation and extra spaces out, a leading "lucy", "lucy panic" or "hey lucy"
+Normalise first: lower case, punctuation and extra spaces out, the leading name (`ASSIST_WAKE_NAME`), with or without "hey" or "panic",
 dropped (press-to-talk users will say the name anyway; after the wake word it is not in the capture), "please"
 and "the" dropped. Then match, in this order of precedence:
 

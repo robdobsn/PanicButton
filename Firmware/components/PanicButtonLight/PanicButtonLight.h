@@ -25,7 +25,7 @@
 // and prox counts the fall from it.
 //
 // A channel the analog scanner has off (irChannels in its config; IR1 and IR2
-// in the Lucy Panic enclosure, which covers them) reads 0 and is never pressed.
+// in the Panic Button enclosure, which covers them) reads 0 and is never pressed.
 //
 // Its data can be subscribed to like a bus device's (scripts:
 // device.on_data("light", ...)).

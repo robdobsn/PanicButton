@@ -150,9 +150,9 @@ export default function VoiceTab({ status }: Props) {
 
       <Card title="Wake word">
         <p className="note" style={{ marginTop: 0 }}>
-          Saying <b>“Lucy Panic”</b> starts a request without the button, in the voice mode{m?.wakeAlways ? ' (and every other mode on this build)' : ''}.
+          Saying the <b>wake word</b> starts a request without the button, in the voice mode{m?.wakeAlways ? ' (and every other mode on this build)' : ''}.
           The detector runs on the device (a small network trained on synthetic speech, devdocs/tools/kws) and nothing leaves it but a count;
-          it is paused while the speaker sounds. The model is the file /local/wake/lucy_panic.kws.
+          it is paused while the speaker sounds. The model is the file /local/wake/wake_word.kws.
         </p>
         <div className="row">
           <span style={{ flex: 1 }} className={m?.wakeOn ? 'ok' : 'muted'}>

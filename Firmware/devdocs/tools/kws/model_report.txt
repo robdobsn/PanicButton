@@ -35,7 +35,7 @@ validation windows (held-out voices): acc 0.9463
   thr 0.85: miss 0.247, false accept 0.0086 (partial:0.000 neg:0.012 noise:0.004)
   thr 0.95: miss 0.454, false accept 0.0029 (partial:0.000 neg:0.004 noise:0.001)
 streaming (thr 0.85, every 12 hops, mean of 2): 75.0 false accepts/hour, hit rate 0.765
-lucy_panic.kws: 34128 bytes
+wake_word.kws: 34128 bytes
 vec_pos: 7 scores, max 0.8528, detections []
 vec_neg: 7 scores, max 0.0435, detections []
 vec_noise: 7 scores, max 0.0008, detections []

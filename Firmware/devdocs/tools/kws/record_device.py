@@ -3,7 +3,7 @@ records the microphone raw ({"recordFile"}), the recording is fetched, aligned t
 the clips as the button heard them (speaker, room and the PDM mic in the way). These device-domain clips go into
 training (train.py --extra <out>) and make a validation set the Python streamer can be run on.
 
-    uv run --with numpy --with scipy --with soundfile python record_device.py <data dir> <out dir> [--host lucypanic.local]
+    uv run --with numpy --with scipy --with soundfile python record_device.py <data dir> <out dir> [--host panicbutton.local]
         [--chunks 20] [--seconds 8] [--held-out-only]
 
 Each chunk: 3 clips (positives and negatives mixed, random voices) with 1.3 s gaps, played with Windows'
@@ -62,7 +62,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
     ap.add_argument("out")
-    ap.add_argument("--host", default="lucypanic.local")
+    ap.add_argument("--host", default="panicbutton.local")
     ap.add_argument("--chunks", type=int, default=20)
     ap.add_argument("--seconds", type=float, default=8.0)
     ap.add_argument("--held-out-only", action="store_true")

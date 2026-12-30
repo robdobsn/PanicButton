@@ -22,7 +22,7 @@ python devdocs/tools/clips.py add rickroll "Never Gonna Give You Up.mp3" --start
 python devdocs/tools/clips.py tracks "%USERPROFILE%\Downloads\PartyMusicExtracted" F:\music
 python devdocs/tools/clips.py tts wish "Your wish is my command" --url http://homeassistant.local:8123 --token ...
 python devdocs/tools/clips.py list
-python devdocs/tools/upload_clips.py <folder-of-wavs> --host lucypanic.local --dest sd/clips   # over Wi-Fi, then a synth rescan
+python devdocs/tools/upload_clips.py <folder-of-wavs> --host panicbutton.local --dest sd/clips   # over Wi-Fi, then a synth rescan
 ```
 
 **Only `README.md`, the manifest, the spoken numbers and the voice prompts are committed.** The other clips are ignored by git
@@ -48,7 +48,7 @@ then `clips.py add six six.wav`; "and" needs a full stop, `"and."`, or Piper str
 | `klaxon`, `divehorn`, `dolphin`, `subalarm`, `submarine` | panic variants (in flash: they must work without the card) | Submarine klaxon, dive horn, USS Dolphin alarm, a submersion alarm (8 s), inside a diving submarine (10 s) |
 | fun clips (on the card, `/sd/clips`) | fun variants | dontpanic2, knightsni, sirrobin (12 s), runaway, ni, pythonfart, messiah, messagesir, notdead, complaint, fartdirection, deathawaits, bringdead, perfectfart, looney, favcolour, prayformercy, thatisnasty, loveofmylife: Monty Python, Dad's Army and others |
 | cars clips (on the card) | cars variants | lightsout, f1car (8 s), v10, fernando (10 s), boxbox, hulkenberg, vanzini (10 s): Formula One |
-| `setup` | very long press | Piper: "Set me up at lucy panic dot local." (committed) |
+| `setup` | very long press | Piper: "Set me up at panic button dot local." (committed) |
 | `diceroll` | dice mode, before the numbers (in flash; without it the engine plays a chip-tune rattle) | freesound: dice roll on wood (1.4 s) |
 | `one` .. `six`, `and` | dice mode (the mode engine speaks each die: "three ... and five") | Piper `en_GB-cori-high`, committed |
 | `mode_random`, `mode_panic`, `mode_party`, `mode_fun`, `mode_cars`, `mode_voice`, `mode_dice` | the double press: the new mode's name is spoken ("Panic mode.", "Car mode."). A mode without its `mode_<name>` clip gets the old jingle and flash count | Piper `en_GB-cori-high`, committed |

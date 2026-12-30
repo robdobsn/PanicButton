@@ -259,10 +259,10 @@
     }
   },
   "NetMan": {
-    "defaultHostname": "lucypanic",
+    "defaultHostname": "panicbutton",
     "wifiSTAEn": 1,
     "wifiAPEn": 1,
-    "wifiAPSSID": "LucyPanic",
+    "wifiAPSSID": "PanicButton",
     "wifiAPPW": "dontpanic",
     "NTPServer": "pool.ntp.org",
     "timezone": "GMT0BST,M3.5.0/1,M10.5.0"
@@ -274,7 +274,7 @@
     "enable": 1
   },
   "SysManager": {
-    "DefaultName": "lucypanic",
+    "DefaultName": "panicbutton",
     "monitorPeriodMs": 10000,
     "pauseWiFiforBLE": 1,
     "reportList": [
@@ -283,7 +283,7 @@
     ],
     "slowSysModMs": 50
   },
-  "SysTypeName": "LucyPanic",
+  "SysTypeName": "PanicButton",
   "WebServer": {
     "enable": 1,
     "websockets": [

@@ -1,4 +1,4 @@
-# The Lucy Panic Button
+# The Panic Button
 
 A battery-powered "panic button" that looks like a standard 22 mm emergency-stop station: a yellow lid, a black
 base and a red mushroom button. Pressing it lights a hidden DON'T PANIC message, plays sounds, rolls dice, drives
@@ -18,8 +18,8 @@ URL the owner configured, with the message lit red for the whole capture. The fi
 any change.
 
 **Sounds.** The recordings of commercial music and broadcasts that the one-off device plays are not in this
-repository (see [Firmware/systypes/LucyPanic/FSImage/clips/README.md](Firmware/systypes/LucyPanic/FSImage/clips/README.md));
-the speech made with Piper, the earcon and the wake word model are.
+repository (see [Firmware/systypes/PanicButton/FSImage/clips/README.md](Firmware/systypes/PanicButton/FSImage/clips/README.md));
+the speech made with Piper and the earcon are. The wake word model isn't here either: it is trained on a name (see [how to train one](Firmware/devdocs/tools/kws/README.md)).
 
 **Licence.** [MIT](LICENSE). The synthesiser engine is a modified copy of ESP32Synth, also MIT, with its own
 [licence](Firmware/components/PanicButtonSynth/LICENSE-ESP32Synth).

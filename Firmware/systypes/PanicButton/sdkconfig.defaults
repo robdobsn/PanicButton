@@ -22,9 +22,9 @@ CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="build/raft/partitions.csv"
 
-# Bluetooth: compiled out of the LucyPanic build (2026-12-01) to give its controller and host memory (30-50 KB of
+# Bluetooth: compiled out of the PanicButton build (2026-12-01) to give its controller and host memory (30-50 KB of
 # internal RAM) to the card streaming, HTTPS and web server. The panic button is set up over Wi-Fi (the web page and
-# the LucyPanic access point). To bring BLE back: CONFIG_BT_ENABLED=y plus the NimBLE lines below, the modem-sleep
+# the PanicButton access point). To bring BLE back: CONFIG_BT_ENABLED=y plus the NimBLE lines below, the modem-sleep
 # lines further down, and "BLEMan": {"enable": 1} in SysTypes.json.
 CONFIG_BT_ENABLED=n
 # CONFIG_BT_NIMBLE_ENABLED=y
@@ -87,12 +87,12 @@ CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_DISABLE=y
 # IR emitter pulse guard: its timer interrupt must run while flash is written (all tasks stalled)
 CONFIG_GPTIMER_ISR_CACHE_SAFE=y
 
-# LucyPanic: HTTPS to Home Assistant through Cloudflare needs the certificate bundle (the common
+# PanicButton: HTTPS to Home Assistant through Cloudflare needs the certificate bundle (the common
 # roots are enough and save about 60 KB against the full bundle)
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
 
-# LucyPanic: internal heap is scarce (Wi-Fi, the HTTP task, voice capture, card streaming); allocations over 4 KB go
+# PanicButton: internal heap is scarce (Wi-Fi, the HTTP task, voice capture, card streaming); allocations over 4 KB go
 # to PSRAM (drivers ask for DMA-capable memory explicitly, so they are unaffected)
 CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
 

@@ -15,7 +15,7 @@
 // reflects too much, as the thumb button's white disc does for IR3 on v0.1.
 //
 // Channels can be switched off (irChannels in the analog config): a channel
-// that is off is never read and its emitter never pulsed. The Lucy Panic
+// that is off is never read and its emitter never pulsed. The Panic Button
 // enclosure covers IR1 and IR2 (the finger sensors on the underside), so only
 // IR3, the plunger's sensor, is on in that SysType.
 //

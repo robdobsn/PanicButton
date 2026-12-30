@@ -14,9 +14,9 @@ const TEXT_FIELDS: { key: string; label: string; hint: string; secret?: boolean 
   { key: 'webhook', label: 'Webhook URL', hint: 'https://... (POST {action, data}; used when no HA URL is set)' },
 ];
 const SCRIPTS: { key: string; label: string; hint: string; test: boolean }[] = [
-  { key: 'party_on', label: 'Party on script', hint: 'script.lucypanic_party_on', test: true },
-  { key: 'party_off', label: 'Party off script', hint: 'script.lucypanic_party_off', test: true },
-  { key: 'pressed', label: 'Pressed script', hint: 'optional: script.lucypanic_pressed', test: false },
+  { key: 'party_on', label: 'Party on script', hint: 'script.panicbutton_party_on', test: true },
+  { key: 'party_off', label: 'Party off script', hint: 'script.panicbutton_party_off', test: true },
+  { key: 'pressed', label: 'Pressed script', hint: 'optional: script.panicbutton_pressed', test: false },
 ];
 
 export default function HomeTab({ status }: Props) {

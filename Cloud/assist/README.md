@@ -59,7 +59,7 @@ dependencies are packaged as Linux wheels with `uv pip` (or `pip` if there is no
 through the EU inference profile `eu.anthropic.claude-haiku-4-5-20251001-v1:0`; Haiku 5.5 (`eu.anthropic.claude-haiku-5-5`)
 is cheaper per token but was "not available for this account" when tried (Bedrock refuses a bare model id for on-demand calls; `aws bedrock list-inference-profiles --region eu-west-2` shows what the account can use). If the
 model can't be called, the button's own commands still work, free-form questions get the tease, and the reason is one
-line in the log: `aws logs tail /aws/lambda/lucypanic-assist --since 30m`.
+line in the log: `aws logs tail /aws/lambda/panicbutton-assist --since 30m`.
 
 **Anthropic's use case form**, once per AWS account, or every model call fails with "Model use case details have not
 been submitted". The new Bedrock console has no obvious place for it; the API takes the form as base64 JSON, with
@@ -73,6 +73,10 @@ aws bedrock put-use-case-for-model-access --region eu-west-2 --form-data ([Conve
 
 Voice: `--voice`, a Polly neural voice,
 default `Arthur` (British English); `Amy` is the female one.
+
+Wake name: `--wake-name Daisy` (`ASSIST_WAKE_NAME`) for a button whose wake word is "Daisy Panic", so that "Daisy, party
+mode" is understood too. The function is called `panicbutton-assist`; set `ASSIST_FUNCTION` before running `deploy.py` to
+update one with another name.
 
 **Speech to text**: `--stt transcribe` (the default: Amazon Transcribe's synchronous `TranscribeAudio`, the whole
 WAV in one request, with the device's mode names as inline vocabulary phrases), `--stt stream` (Transcribe's

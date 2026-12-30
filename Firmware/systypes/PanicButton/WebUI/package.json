@@ -1,8 +1,8 @@
 {
-  "name": "lucypanic-webui",
+  "name": "panicbutton-webui",
   "version": "0.1.0",
   "private": true,
-  "description": "Web UI for the Lucy Panic Button (served from the device's file system)",
+  "description": "Web UI for the Panic Button (served from the device's file system)",
   "source": "src/index.html",
   "scripts": {
     "start": "parcel src/index.html --port 1234",

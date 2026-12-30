@@ -1,7 +1,9 @@
 """The grammar's table test: python test_grammar.py (no AWS, no dependencies)."""
+import os
 import sys
 
-import grammar
+os.environ["ASSIST_WAKE_NAME"] = "Daisy"      # before the import: the grammar reads it once
+import grammar  # noqa: E402
 
 MODES = ["random", "panic", "party", "fun", "cars", "voice", "dice"]
 
@@ -17,8 +19,8 @@ CASES = [
     ("formula one mode", {"kind": "mode", "mode": "cars"}),
     ("set it to panic mode", {"kind": "mode", "mode": "panic"}),
     ("panic", {"kind": "mode", "mode": "panic"}),
-    ("Lucy Panic, fun mode", {"kind": "mode", "mode": "fun"}),
-    ("hey lucy, random please", {"kind": "mode", "mode": "random"}),
+    ("Daisy Panic, fun mode", {"kind": "mode", "mode": "fun"}),
+    ("hey daisy, random please", {"kind": "mode", "mode": "random"}),
     ("random", {"kind": "mode", "mode": "random"}),
     ("surprise me", {"kind": "mode", "mode": "random"}),
     ("voice mode", {"kind": "mode", "mode": "voice"}),
@@ -67,7 +69,7 @@ CASES = [
     ("turn the volume up", {"kind": "volume", "step": 1}),
     ("is the random number generator fair", None),
     ("", None),
-    ("lucy", None),
+    ("daisy", None),
 ]
 
 
@@ -89,7 +91,7 @@ VOLUME_CASES = [
     ("volume down", {"kind": "volume", "level": 4}),
     ("too loud", {"kind": "volume", "level": 4}),
     ("not so loud", {"kind": "volume", "level": 4}),
-    ("Lucy Panic, turn the volume down", {"kind": "volume", "level": 4}),
+    ("Daisy Panic, turn the volume down", {"kind": "volume", "level": 4}),
     ("volume seven", {"kind": "volume", "level": 7}),
     ("volume 3", {"kind": "volume", "level": 3}),
     ("set the volume to eight", {"kind": "volume", "level": 8}),

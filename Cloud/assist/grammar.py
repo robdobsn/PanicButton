@@ -8,6 +8,7 @@ The rules (plan section 14.3): a mode word only counts with a mode verb ("switch
 here, so "turn the party lights on" and "play some car music" reach the assistant unchanged.
 """
 import difflib
+import os
 import re
 
 import moods
@@ -30,7 +31,10 @@ HOUSE_VERBS = {"turn", "play", "dim", "open", "close", "lock", "unlock", "pause"
                "send", "order", "remind", "tell", "find", "search", "light", "lights", "music", "volume"}
 NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6,
            "a": 1, "single": 1, "couple": 2, "pair": 2, "to": 2, "too": 2, "for": 4}
-LEADING = ["hey lucy panic", "okay lucy panic", "ok lucy panic", "lucy panic", "hey lucy", "okay lucy", "ok lucy", "lucy",
+# The button's name, if its wake word has one ("Daisy" for "Daisy Panic"): dropped from the start of what was heard
+WAKE_NAME = re.sub(r"[^a-z0-9]+", " ", os.environ.get("ASSIST_WAKE_NAME", "").lower()).strip()
+NAMES = [f"{hey}{WAKE_NAME}{word}" for word in (" panic", "") for hey in ("hey ", "okay ", "ok ", "")] if WAKE_NAME else []
+LEADING = NAMES + [
            "hey", "okay", "ok", "please", "can you", "could you", "would you", "will you", "i want", "i d like", "i would like",
            "i want to", "let s", "lets"]
 FILLER = {"the", "a", "an", "please", "to", "into", "mode", "modes", "now", "then", "just", "button", "it", "me", "up", "on", "and"}

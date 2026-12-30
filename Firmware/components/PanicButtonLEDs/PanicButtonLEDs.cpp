@@ -791,7 +791,7 @@ bool PanicButtonLEDs::getDeviceTypeRecord(DeviceTypeRecordDynamic& devTypeRec) c
         }
         return map + "}";
     };
-    // Other configured segments (the Lucy board's dont, panic, words): a pattern action each, 09<seg><pattern>
+    // Other configured segments (this board's dont, panic, words): a pattern action each, 09<seg><pattern>
     String segActions;
     for (uint32_t s = 0; s < _segNames.size(); s++)
     {

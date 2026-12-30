@@ -1,4 +1,4 @@
-"""The Lucy Panic Button's assistant service: one Lambda (or any server through local_server.py).
+"""The Panic Button's assistant service: one Lambda (or any server through local_server.py).
 
 Routes (a Lambda Function URL event, or the same shape from local_server.py):
   GET  /health                 {"ok": true, "auth": <the key was valid>}      - the device's "Check connection"
@@ -179,7 +179,7 @@ def _groq(pcm, rate, lang, hints):
     """Groq's Whisper (OpenAI-style transcriptions endpoint): the WAV in a multipart form, the text out."""
     if not GROQ_KEY:
         raise RuntimeError("no GROQ_API_KEY")
-    boundary = "lucypanic" + secrets.token_hex(8)
+    boundary = "panicbutton" + secrets.token_hex(8)
     fields = {"model": GROQ_MODEL, "language": lang.split("-")[0], "response_format": "json", "temperature": "0"}
     parts = [f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items()]
     parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="clip.wav"\r\n'
@@ -368,7 +368,7 @@ def lambda_handler(event, context=None):
     key_ok = bool(KEYS) and headers.get("x-device-key", "") in KEYS
 
     if path in ("/", "/health"):
-        return _json(200, {"ok": True, "service": "lucypanic-assist", "version": VERSION, "auth": key_ok,
+        return _json(200, {"ok": True, "service": "panicbutton-assist", "version": VERSION, "auth": key_ok,
                            "keysConfigured": bool(KEYS), "region": REGION, "model": MODEL, "voice": VOICE, "stt": STT,
                            "moods": moods.NAMES})
     if not KEYS:

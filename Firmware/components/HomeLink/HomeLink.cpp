@@ -168,7 +168,7 @@ void HomeLink::cancelRequest(uint32_t id)
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/// @brief The entity id for a script key from the settings (scripts: {"party_on": "script.lucypanic_party_on"}),
+/// @brief The entity id for a script key from the settings (scripts: {"party_on": "script.panicbutton_party_on"}),
 ///        or the key itself if it already names an entity
 String HomeLink::getScriptEntity(const String& key) const
 {

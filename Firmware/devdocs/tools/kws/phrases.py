@@ -1,31 +1,38 @@
-"""The texts the wake word model is trained on: ways of saying "Lucy Panic", and what is not it.
+"""The texts the wake word model is trained on: ways of saying the wake word (a name and "Panic"), and what is not it.
+
+Set NAME to the name your button answers to, and the lists under it to match: how to spell it as it sounds, and words
+that sound like it. Then make the clips and train (README.md).
 
 The negatives are of three kinds: near misses (the same sounds in other words, each word on its own, the word
 with another word), the button's own commands and questions people ask it, and everyday sentences so the model
 hears plenty of ordinary speech. Every voice says all of the positives and a share of the negatives.
 """
 
-# Spellings that make the synthesisers say the word the ways people do ("loo-see pan-ic")
+NAME = "Daisy"                  # an example
+AS_IT_SOUNDS = "Dayzee"
+SOUND_ALIKES = ("crazy", "lazy", "maisie", "hazy")      # lower case; train.py counts texts with these as near misses
+
+# Spellings that make the synthesisers say the word the ways people do
 POSITIVE_TEXTS = [
-    "Lucy Panic",
-    "Lucy, panic",
-    "Lucy panic!",
-    "Lucy. Panic.",
-    "Loosey panic",
-    "Lucy Pannick",
+    f"{NAME} Panic",
+    f"{NAME}, panic",
+    f"{NAME} panic!",
+    f"{NAME}. Panic.",
+    f"{AS_IT_SOUNDS} panic",
+    f"{NAME} Pannick",
 ]
 
 NEAR_MISSES = [
-    "Lucy", "Panic", "Lucy's", "panicking", "panicked", "Lucy picnic", "juicy panic", "Lucy Patrick", "Lucy manic",
-    "Lucy's panicking again", "don't panic", "Lucy, come here", "Lucy is here", "a loose panel", "Lucy's bike",
-    "Lucy pancake", "Lucy Pan", "the panic button", "Lucy's pants", "Suzy panic", "Lucy fanatic", "Lucy Titanic",
-    "Lucy, be quiet", "Nancy, panic", "Lucy, pick one", "loose panic", "Lucy's painting", "Lucy and Annie",
-    "Lucy and Dan", "Lucy Pam", "a mechanic", "Hispanic", "organic", "Lucy, Nick", "Lucy, Pat", "Lucy's panic attack",
-    "no need to panic", "panic stations", "Lucy, Jane", "Lucy loves pancakes", "Lucille", "Lucy Pan is back",
-    "a panoramic view", "Lucy, Ben", "Lucy, Nan", "Lucy, pack it", "Lucy's magic", "Lucy, Patty", "pick a panel",
-    "Lucy Pawlik", "lose the panic", "Lucy, panicking?", "Lucy's manic Monday", "Lucy, pan it", "Lucy, Dad",
-    "Lucy, Mum", "oh Lucy", "Lucy, please", "Lucy, stop", "where's Lucy", "Lucy, tea's ready", "panic at the disco",
-    "Lucy Pancho", "Lucy and Nick", "Lucy's attic", "Lucy, static", "loosen it", "Lucy's granite",
+    f"{NAME}", "Panic", f"{NAME}'s", "panicking", "panicked", f"{NAME} picnic", "crazy panic", f"{NAME} Patrick", f"{NAME} manic",
+    f"{NAME}'s panicking again", "don't panic", f"{NAME}, come here", f"{NAME} is here", "a loose panel", f"{NAME}'s bike",
+    f"{NAME} pancake", f"{NAME} Pan", "the panic button", f"{NAME}'s pants", "Maisie panic", f"{NAME} fanatic", f"{NAME} Titanic",
+    f"{NAME}, be quiet", "Nancy, panic", f"{NAME}, pick one", "loose panic", f"{NAME}'s painting", f"{NAME} and Annie",
+    f"{NAME} and Dan", f"{NAME} Pam", "a mechanic", "Hispanic", "organic", f"{NAME}, Nick", f"{NAME}, Pat", f"{NAME}'s panic attack",
+    "no need to panic", "panic stations", f"{NAME}, Jane", f"{NAME} loves pancakes", "daisies", f"{NAME} Pan is back",
+    "a panoramic view", f"{NAME}, Ben", f"{NAME}, Nan", f"{NAME}, pack it", f"{NAME}'s magic", f"{NAME}, Patty", "pick a panel",
+    f"{NAME} Pawlik", "lose the panic", f"{NAME}, panicking?", f"{NAME}'s manic Monday", f"{NAME}, pan it", f"{NAME}, Dad",
+    f"{NAME}, Mum", f"oh {NAME}", f"{NAME}, please", f"{NAME}, stop", f"where's {NAME}", f"{NAME}, tea's ready", "panic at the disco",
+    f"{NAME} Pancho", f"{NAME} and Nick", f"{NAME}'s attic", f"{NAME}, static", "loosen it", f"{NAME}'s granite",
 ]
 
 BUTTON_PHRASES = [
@@ -65,24 +72,24 @@ EVERYDAY = [
     "The cat knocked the plant over", "There's a spider in the bath", "Watch out for the step", "Mind your head",
     "It's a lovely day for it", "Looks like snow", "The sun's out at last", "What a lot of rain",
     "Nice to meet you", "Long time no see", "How was your holiday", "Did you have a good weekend",
-    "Panic over, I found them", "Lucy's at school until half three", "Lucy, your dinner's on the table",
+    "Panic over, I found them", f"{NAME}'s at school until half three", f"{NAME}, your dinner's on the table",
     "There's no need to shout", "I'm absolutely exhausted", "That was quick", "Easy does it",
 ]
 
 # More of everything the button will overhear: the television, the radio, the kitchen (added 2026-12-08 after the
 # first live tests, which woke on continuous speech from the PC speaker a dozen times in four minutes)
 MORE_NEAR_MISSES = [
-    "Lucy, it's for you", "Lucy, your taxi's here", "Lucy, hang on a minute", "panic buying", "a moment of panic",
-    "Lucy's party", "Lucy's panel", "Lucy's pal Nick", "Lucy, Patrick's here", "Lucy, Pamela called", "Lucy, Pan Am",
-    "loosey goosey", "juicy pancakes", "Lucy's picnic basket", "the panic room", "Nancy's panicking", "Lucy, don't panic",
-    "a mechanic's panel", "Lucy pan fried it", "Lucy, Dan is here", "Lucy, Annie's here", "a loose panel fell",
-    "Lucy, planet Earth", "Lucy's planet", "Lucy pan", "Lucy, panel two", "Lucy Pannell", "Lucy's manic", "Lucy's a maniac",
-    "Lucy's Titanic poster", "Lucy at the picnic", "Lucy's volcanic", "Lucy, Sanic", "Lucy's a mechanic", "Lucy, Hispanic food",
-    "Lucy, pan and panic", "Lucy, panic? Never", "Lucy and Panic", "Lucy, pack your bag", "Lucy, pat the dog",
-    "goosey panic", "Lucy's organic", "Lucy, Monica", "Lucy, Veronica", "Lucy, harmonica", "Lucy's tonic", "Lucy's sonic",
-    "Lucy, Bannock", "Lucy, Janet", "Lucy, pan it out", "Lucy Pa", "Lucy, Patty's here", "Lucy, Spanish",
-    "Lucy, the panel's ready", "Lucy, Hannah", "Lucy, Danica", "Lucy, Pan's labyrinth", "Lucy's panoramic photo",
-    "Lucy Pannick's", "Lucy panicked", "Lucy's panicky", "Lucy Pamuk", "Lucy, Patton", "Lucy packing", "Lucy's pannier",
+    f"{NAME}, it's for you", f"{NAME}, your taxi's here", f"{NAME}, hang on a minute", "panic buying", "a moment of panic",
+    f"{NAME}'s party", f"{NAME}'s panel", f"{NAME}'s pal Nick", f"{NAME}, Patrick's here", f"{NAME}, Pamela called", f"{NAME}, Pan Am",
+    "hazy days", "crazy pancakes", f"{NAME}'s picnic basket", "the panic room", "Nancy's panicking", f"{NAME}, don't panic",
+    "a mechanic's panel", f"{NAME} pan fried it", f"{NAME}, Dan is here", f"{NAME}, Annie's here", "a loose panel fell",
+    f"{NAME}, planet Earth", f"{NAME}'s planet", f"{NAME} pan", f"{NAME}, panel two", f"{NAME} Pannell", f"{NAME}'s manic", f"{NAME}'s a maniac",
+    f"{NAME}'s Titanic poster", f"{NAME} at the picnic", f"{NAME}'s volcanic", f"{NAME}, Sanic", f"{NAME}'s a mechanic", f"{NAME}, Hispanic food",
+    f"{NAME}, pan and panic", f"{NAME}, panic? Never", f"{NAME} and Panic", f"{NAME}, pack your bag", f"{NAME}, pat the dog",
+    "lazy panic", f"{NAME}'s organic", f"{NAME}, Monica", f"{NAME}, Veronica", f"{NAME}, harmonica", f"{NAME}'s tonic", f"{NAME}'s sonic",
+    f"{NAME}, Bannock", f"{NAME}, Janet", f"{NAME}, pan it out", f"{NAME} Pa", f"{NAME}, Patty's here", f"{NAME}, Spanish",
+    f"{NAME}, the panel's ready", f"{NAME}, Hannah", f"{NAME}, Danica", f"{NAME}, Pan's labyrinth", f"{NAME}'s panoramic photo",
+    f"{NAME} Pannick's", f"{NAME} panicked", f"{NAME}'s panicky", f"{NAME} Pamuk", f"{NAME}, Patton", f"{NAME} packing", f"{NAME}'s pannier",
 ]
 MORE_EVERYDAY = [
     "Good evening, and welcome to tonight's programme", "Here are the headlines at ten o'clock",
@@ -111,7 +118,7 @@ MORE_EVERYDAY = [
     "All our operators are busy at the moment", "Your order has been dispatched", "Your delivery will arrive today",
     "The battery is low, please charge your device", "Connected to the network", "Software update available",
     "One new message", "Reminder: dentist at three", "Alarm set for seven a.m.", "Timer finished",
-    "Happy birthday, dear Lucy", "Three cheers for the birthday girl", "Blow out the candles", "Make a wish",
+    f"Happy birthday, dear {NAME}", "Three cheers for the birthday girl", "Blow out the candles", "Make a wish",
     "Open your presents", "Smile for the camera", "Say cheese", "One more photo", "Everybody in",
     "Once upon a time, in a land far away", "And they all lived happily ever after", "The end",
     "Twinkle twinkle little star", "Row, row, row your boat", "The wheels on the bus go round and round",

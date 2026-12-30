@@ -14,4 +14,4 @@ idf_component_register(
 )
 
 # This component sends microphone audio off the device (to Home Assistant's speech to text) and is only built
-# into the LucyPanic SysType: main.cpp registers it under PANICBUTTON_VOICE (systypes/LucyPanic/features.cmake)
+# into the PanicButton SysType: main.cpp registers it under PANICBUTTON_VOICE (systypes/PanicButton/features.cmake)

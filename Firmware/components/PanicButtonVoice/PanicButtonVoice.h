@@ -3,7 +3,7 @@
 // PanicButtonVoice.h
 //
 // Press-to-talk voice assist as a Raft device (static, "class": "PanicButtonVoice"),
-// compiled only into builds that define PANICBUTTON_VOICE (the Lucy Panic Button).
+// compiled only into builds that define PANICBUTTON_VOICE (the Panic Button).
 //
 // A request: play the prompt clip ("your wish is my command"; the "ding"
 // earcon instead when the wake word started it, {"ask":1,"wake":1} from

@@ -1,6 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// WakeWord: the "Lucy Panic" detector (plan §6.6)
+// WakeWord: the wake word detector (plan §6.6)
 //
 // A small keyword-spotting network trained on synthetic speech (devdocs/tools/kws: Piper and Polly voices,
 // train.py) and exported as a .kws file that this class loads from LittleFS; a retrained word is a file upload,

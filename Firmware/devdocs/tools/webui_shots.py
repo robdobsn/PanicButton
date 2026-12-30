@@ -2,17 +2,19 @@
 # requires-python = ">=3.10"
 # dependencies = ["playwright>=1.47"]
 # ///
-"""Screenshot the LucyPanic web UI as a phone and as a desktop would see it, using the Chrome already on the PC.
+"""Screenshot the PanicButton web UI as a phone and as a desktop would see it, using the Chrome already on the PC.
 
-    uv run devdocs/tools/webui_shots.py [--host lucypanic.local] [--out shots] [--tabs mode,voice,...]
+    uv run devdocs/tools/webui_shots.py [--host panicbutton.local] [--out shots] [--tabs mode,voice,...]
 
 For each tab it saves <out>/<width>-<tab>.png (full page), clicks each tab, reports horizontal overflow (the page wider than the
 viewport, the usual phone-layout bug), and prints any console errors or uncaught exceptions. Playwright drives the
-installed Chrome (channel "chrome"), so nothing is downloaded. Needs the board on the network.
+installed Chrome (channel "chrome"), so nothing is downloaded. Needs the board on the network, or --mock to use the
+stand-in for it (webui_mock.py: the built page, the real actions and sample values).
 """
 import argparse
 import pathlib
 import sys
+import threading
 
 from playwright.sync_api import sync_playwright
 
@@ -26,20 +28,28 @@ VIEWS = [
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="lucypanic.local")
+    ap.add_argument("--host", default="panicbutton.local")
     ap.add_argument("--out", default="shots")
     ap.add_argument("--tabs", default=",".join(TABS))
     ap.add_argument("--settle", type=float, default=2.5, help="seconds to wait after load for the polls to fill the page")
     ap.add_argument("--views", default="phone,desk")
+    ap.add_argument("--mock", action="store_true", help="no board: serve the built page from webui_mock.py")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tabs = [t for t in a.tabs.split(",") if t]
     views = [v for v in VIEWS if v[0] in a.views.split(",")]
     problems = 0
+    chrome_args = []
+    if a.mock:
+        import webui_mock
+        srv = webui_mock.make_server(0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        # The button's own address in the page, answered by the stand-in
+        chrome_args = [f"--host-resolver-rules=MAP {a.host}:80 127.0.0.1:{srv.server_address[1]}"]
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=True)
+        browser = p.chromium.launch(channel="chrome", headless=True, args=chrome_args)
         for name, vp, scale, mobile in views:
             ctx = browser.new_context(viewport=vp, device_scale_factor=scale, is_mobile=mobile, has_touch=mobile)
             page = ctx.new_page()

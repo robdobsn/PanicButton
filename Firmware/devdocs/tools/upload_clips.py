@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Upload WAV clips to the Lucy Panic Button over Wi-Fi, then have the synth rescan its clip folders.
+"""Upload WAV clips to the Panic Button over Wi-Fi, then have the synth rescan its clip folders.
 
-    python devdocs/tools/upload_clips.py <folder-of-wavs> [--host lucypanic.local] [--dest sd/clips] [--only a,b]
+    python devdocs/tools/upload_clips.py <folder-of-wavs> [--host panicbutton.local] [--dest sd/clips] [--only a,b]
 
 Each file is POSTed to /api/fileupload as multipart form data with the file name "<dest>/<name>.wav" (the first
 path element is the file system, "sd" or "local"). Files already on the device with the same size are skipped.
@@ -34,7 +34,7 @@ def upload(host, dest, path):
     name = os.path.basename(path)
     with open(path, "rb") as f:
         data = f.read()
-    boundary = "----lucy" + uuid.uuid4().hex
+    boundary = "----panicbutton" + uuid.uuid4().hex
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{dest}/{name}\"\r\n"
         f"Content-Type: audio/wav\r\n\r\n"
@@ -49,7 +49,7 @@ def upload(host, dest, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
-    ap.add_argument("--host", default="lucypanic.local")
+    ap.add_argument("--host", default="panicbutton.local")
     ap.add_argument("--dest", default="sd/clips", help="sd/clips (the card), local/clips (flash) or sd/music")
     ap.add_argument("--only", help="comma-separated clip names")
     ap.add_argument("--force", action="store_true", help="upload even if a file of the same size is there")

@@ -64,7 +64,7 @@ export default function App() {
       <div className="side">
         <header className="top">
           <h1>DON'T <span>PANIC</span></h1>
-          <span className="sub">Lucy's panic button · <b>{hostname}</b></span>
+          <span className="sub">The panic button · <b>{hostname}</b></span>
         </header>
         <main>
           {lastError && <div className="offline">No reply from the button: {lastError}. Is it on and on the same Wi-Fi?</div>}
