@@ -1,0 +1,24 @@
+{
+  "name": "bringdead",
+  "variant": "Bring out your dead",
+  "submode": "fun",
+  "desc": "Bring out your dead!",
+  "needsClips": [
+    "bringdead"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 700,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "bringdead"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "favcolour",
+  "variant": "What is your favourite colour?",
+  "submode": "fun",
+  "desc": "The Bridge of Death",
+  "needsClips": [
+    "favcolour"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 1800
+      }
+    },
+    {
+      "play": "favcolour"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

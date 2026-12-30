@@ -1,0 +1,25 @@
+{
+  "name": "hulkenberg",
+  "variant": "Hulkenberg",
+  "submode": "cars",
+  "ord": 5,
+  "desc": "Team radio: Nico Hulkenberg",
+  "needsClips": [
+    "hulkenberg"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 250
+      }
+    },
+    {
+      "play": "hulkenberg"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

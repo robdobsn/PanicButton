@@ -1,0 +1,32 @@
+{
+  "name": "dadsarmy",
+  "variant": "Don't panic! (Dad's Army)",
+  "submode": "fun",
+  "ord": 1,
+  "desc": "Corporal Jones: Don't panic! Don't panic! (Dad's Army clip)",
+  "needsClips": [
+    "dadsarmy"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 320
+      }
+    },
+    {
+      "play": "dadsarmy"
+    },
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 1500
+      }
+    },
+    {
+      "wait": 1600
+    }
+  ]
+}

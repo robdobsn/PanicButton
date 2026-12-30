@@ -1,0 +1,164 @@
+{
+  "and": {
+    "bytes": 7228,
+    "seconds": 0.89,
+    "source": "and.wav"
+  },
+  "battery": {
+    "bytes": 12348,
+    "seconds": 1.53,
+    "source": "battery.wav"
+  },
+  "cantreach": {
+    "bytes": 18492,
+    "seconds": 2.3,
+    "source": "cantreach.wav"
+  },
+  "dadsarmy": {
+    "bytes": 36060,
+    "seconds": 4.46,
+    "source": "Don't Panic Dads Army.wav"
+  },
+  "diceroll": {
+    "bytes": 11324,
+    "seconds": 1.4,
+    "source": "freesound_community-gamemisc_dice-roll-on-wood_jaku5-37414.mp3"
+  },
+  "ding": {
+    "bytes": 3132,
+    "seconds": 0.38,
+    "source": "ding16.wav"
+  },
+  "dive": {
+    "bytes": 35958,
+    "seconds": 4.46,
+    "source": "submarine-dive.mp3"
+  },
+  "divehorn": {
+    "bytes": 35926,
+    "seconds": 4.46,
+    "source": "SubmarineDiveHorn.mp3"
+  },
+  "dolphin": {
+    "bytes": 43068,
+    "seconds": 5.36,
+    "source": "ussdolphin(ss555)col.wav"
+  },
+  "done": {
+    "bytes": 6204,
+    "seconds": 0.77,
+    "source": "done.wav"
+  },
+  "five": {
+    "bytes": 6204,
+    "seconds": 0.77,
+    "source": "five.wav"
+  },
+  "four": {
+    "bytes": 5180,
+    "seconds": 0.64,
+    "source": "four.wav"
+  },
+  "klaxon": {
+    "bytes": 37974,
+    "seconds": 4.72,
+    "source": "Submarine-Klaxon.mp3"
+  },
+  "mode_cars": {
+    "bytes": 7228,
+    "seconds": 0.89,
+    "source": "mode_cars.wav"
+  },
+  "mode_dice": {
+    "bytes": 8252,
+    "seconds": 1.02,
+    "source": "mode_dice.wav"
+  },
+  "mode_fun": {
+    "bytes": 7228,
+    "seconds": 0.89,
+    "source": "mode_fun.wav"
+  },
+  "mode_panic": {
+    "bytes": 8252,
+    "seconds": 1.02,
+    "source": "mode_panic.wav"
+  },
+  "mode_party": {
+    "bytes": 8252,
+    "seconds": 1.02,
+    "source": "mode_party.wav"
+  },
+  "mode_random": {
+    "bytes": 8252,
+    "seconds": 1.02,
+    "source": "mode_random.wav"
+  },
+  "mode_voice": {
+    "bytes": 8252,
+    "seconds": 1.02,
+    "source": "mode_voice.wav"
+  },
+  "one": {
+    "bytes": 4156,
+    "seconds": 0.51,
+    "source": "one.wav"
+  },
+  "pardon": {
+    "bytes": 7228,
+    "seconds": 0.89,
+    "source": "pardon.wav"
+  },
+  "rickroll": {
+    "bytes": 146738,
+    "end": 61.2,
+    "profile": "speaker",
+    "seconds": 18.24,
+    "source": "01 - Rick Astley - Never Gonna Give You Up (Remastered 2022).flac",
+    "start": 43.0
+  },
+  "setup": {
+    "bytes": 18492,
+    "seconds": 2.3,
+    "source": "setup.wav"
+  },
+  "six": {
+    "bytes": 5180,
+    "seconds": 0.64,
+    "source": "six.wav"
+  },
+  "subalarm": {
+    "bytes": 64572,
+    "end": 8.0,
+    "seconds": 8.04,
+    "source": "freesound_community-submarine-submersion-alarm_mono_wave-28722.mp3",
+    "start": 0.0
+  },
+  "submarine": {
+    "bytes": 80956,
+    "end": 10.0,
+    "seconds": 10.08,
+    "source": "freesound_community-submarine-33709.mp3",
+    "start": 0.0
+  },
+  "tease": {
+    "bytes": 11324,
+    "seconds": 1.4,
+    "source": "tease.wav"
+  },
+  "three": {
+    "bytes": 5180,
+    "seconds": 0.64,
+    "source": "three.wav"
+  },
+  "two": {
+    "bytes": 5180,
+    "seconds": 0.64,
+    "source": "two.wav"
+  },
+  "wish": {
+    "bytes": 12348,
+    "seconds": 1.53,
+    "source": "wish.wav"
+  }
+}

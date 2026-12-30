@@ -1,0 +1,26 @@
+{
+  "name": "messagesir",
+  "variant": "Message for you, sir",
+  "submode": "fun",
+  "desc": "Message for you, sir!",
+  "needsClips": [
+    "messagesir"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 3,
+        "onMs": 200,
+        "offMs": 200
+      }
+    },
+    {
+      "play": "messagesir"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

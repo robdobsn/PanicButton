@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "PanicButtonModes.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        RaftCore
+        PanicButtonSynth
+        HomeLink
+        esp_timer
+)

@@ -1,0 +1,24 @@
+{
+  "name": "deathawaits",
+  "variant": "Death awaits you all",
+  "submode": "fun",
+  "desc": "Death awaits you all, with nasty big pointy teeth",
+  "needsClips": [
+    "deathawaits"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 2500
+      }
+    },
+    {
+      "play": "deathawaits"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

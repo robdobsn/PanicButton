@@ -1,0 +1,24 @@
+{
+  "name": "sirrobin",
+  "variant": "Brave Sir Robin",
+  "submode": "fun",
+  "desc": "Brave Sir Robin ran away (12 seconds)",
+  "needsClips": [
+    "sirrobin"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 500,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "sirrobin"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

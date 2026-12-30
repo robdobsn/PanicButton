@@ -1,0 +1,5 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# LucyPanic: 512 KB moved from the app slot to the file system for sound clips (plan 5.2)
+nvs,      data, nvs,     0x009000,  0x015000,
+app0,     app,  factory, 0x020000,  0x280000,
+fs,       data, 0x83,    0x2a0000,  0x160000,

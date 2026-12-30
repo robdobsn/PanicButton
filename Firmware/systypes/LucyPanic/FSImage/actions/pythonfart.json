@@ -1,0 +1,24 @@
+{
+  "name": "pythonfart",
+  "variant": "Python raspberry",
+  "submode": "fun",
+  "desc": "A Monty Python raspberry",
+  "needsClips": [
+    "pythonfart"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 1500
+      }
+    },
+    {
+      "play": "pythonfart"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

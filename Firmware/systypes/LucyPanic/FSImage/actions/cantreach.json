@@ -1,0 +1,10 @@
+{
+  "name": "cantreach",
+  "desc": "Can't reach the house: Home Assistant isn't answering",
+  "steps": [
+    {"leds": {"pattern": "flash", "colour": "ff0000", "n": 2, "onMs": 150, "offMs": 150}},
+    {"synth": {"instrument": "brass", "velocity": 90, "notes": [[40, 500]]}},
+    {"play": "cantreach"},
+    {"wait": 300}
+  ]
+}

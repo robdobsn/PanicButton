@@ -1,0 +1,25 @@
+{
+  "name": "dolphin",
+  "variant": "USS Dolphin",
+  "submode": "panic",
+  "ord": 6,
+  "desc": "The USS Dolphin's dive alarm",
+  "needsClips": [
+    "dolphin"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 250
+      }
+    },
+    {
+      "play": "dolphin"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "rickroll",
+  "variant": "Rickroll",
+  "submode": "fun",
+  "w": 2,
+  "desc": "Rick Astley: Never Gonna Give You Up (the clip)",
+  "needsClips": [
+    "rickroll"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 530,
+        "onMs": 180
+      }
+    },
+    {
+      "play": "rickroll"
+    },
+    {
+      "wait": 200
+    }
+  ]
+}

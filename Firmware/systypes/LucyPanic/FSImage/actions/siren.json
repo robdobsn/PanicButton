@@ -1,0 +1,43 @@
+{
+  "name": "siren",
+  "variant": "Air-raid siren",
+  "submode": "panic",
+  "ord": 3,
+  "desc": "Air-raid siren rising and falling, the words alternating",
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 400
+      }
+    },
+    {
+      "synth": {
+        "instrument": "organ",
+        "velocity": 110,
+        "glideMs": 1100,
+        "notes": [
+          [
+            55,
+            300
+          ],
+          [
+            67,
+            1200,
+            1
+          ],
+          [
+            55,
+            1200,
+            1
+          ]
+        ],
+        "repeat": 3
+      }
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

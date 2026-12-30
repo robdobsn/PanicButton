@@ -1,0 +1,26 @@
+{
+  "name": "looney",
+  "variant": "You're a looney",
+  "submode": "fun",
+  "desc": "You're a looney",
+  "needsClips": [
+    "looney"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 2,
+        "onMs": 200,
+        "offMs": 200
+      }
+    },
+    {
+      "play": "looney"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

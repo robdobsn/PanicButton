@@ -1,0 +1,12 @@
+idf_component_register(
+    SRCS
+        "HomeLink.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        RaftCore
+        esp_http_client
+        esp-tls
+        mbedtls
+        esp_timer
+)

@@ -1,0 +1,10 @@
+# generated assembly STEP files are large (140 MB) - rebuild with shell.py
+Enclosure/output/*.step
+# print files are 3MF now (mesh3mf.py); STLs are not kept
+*.stl
+# the Lambda package that Cloud/assist/deploy.py builds
+Cloud/assist/build/
+__pycache__/
+
+# the board model the enclosure scripts load is not included
+Enclosure/pcb_model/

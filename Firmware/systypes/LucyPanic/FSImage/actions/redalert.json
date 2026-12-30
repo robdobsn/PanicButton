@@ -1,0 +1,42 @@
+{
+  "name": "redalert",
+  "variant": "Red alert",
+  "submode": "panic",
+  "ord": 2,
+  "desc": "Red alert: a rising whoop, the words flashing",
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 300
+      }
+    },
+    {
+      "synth": {
+        "instrument": "brass",
+        "velocity": 115,
+        "glideMs": 420,
+        "notes": [
+          [
+            57,
+            120
+          ],
+          [
+            71,
+            480,
+            1
+          ],
+          [
+            0,
+            60
+          ]
+        ],
+        "repeat": 6
+      }
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

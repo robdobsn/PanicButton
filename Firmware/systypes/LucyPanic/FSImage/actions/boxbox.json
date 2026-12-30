@@ -1,0 +1,25 @@
+{
+  "name": "boxbox",
+  "variant": "Box, box",
+  "submode": "cars",
+  "ord": 4,
+  "desc": "Team radio: box, box",
+  "needsClips": [
+    "boxbox"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 200
+      }
+    },
+    {
+      "play": "boxbox"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

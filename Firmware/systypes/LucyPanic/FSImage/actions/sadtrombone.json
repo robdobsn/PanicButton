@@ -1,0 +1,79 @@
+{
+  "name": "sadtrombone",
+  "variant": "Sad trombone",
+  "submode": "fun",
+  "desc": "Sad trombone: wah wah wah waaah",
+  "steps": [
+    {
+      "leds": {
+        "rgb": "ffffff"
+      }
+    },
+    {
+      "synth": {
+        "instrument": "brass",
+        "velocity": 100,
+        "glideMs": 350,
+        "notes": [
+          [
+            62,
+            380
+          ],
+          [
+            61,
+            420,
+            1
+          ],
+          [
+            0,
+            90
+          ],
+          [
+            60,
+            380
+          ],
+          [
+            59,
+            420,
+            1
+          ],
+          [
+            0,
+            90
+          ],
+          [
+            58,
+            380
+          ],
+          [
+            57,
+            420,
+            1
+          ],
+          [
+            0,
+            90
+          ],
+          [
+            56,
+            420
+          ],
+          [
+            52,
+            1300,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "leds": {
+        "seg": "dont",
+        "off": 1
+      }
+    },
+    {
+      "wait": 600
+    }
+  ]
+}

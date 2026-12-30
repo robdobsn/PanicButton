@@ -1,0 +1,24 @@
+{
+  "name": "loveofmylife",
+  "variant": "You are the love of my life",
+  "submode": "fun",
+  "desc": "You are the love of my life",
+  "needsClips": [
+    "loveofmylife"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 400
+      }
+    },
+    {
+      "play": "loveofmylife"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

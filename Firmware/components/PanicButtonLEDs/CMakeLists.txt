@@ -1,0 +1,10 @@
+idf_component_register(
+    SRCS
+        "PanicButtonLEDs.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        RaftCore
+    PRIV_REQUIRES
+        esp_driver_gpio
+)

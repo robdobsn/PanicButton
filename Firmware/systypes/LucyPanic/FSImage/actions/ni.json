@@ -1,0 +1,26 @@
+{
+  "name": "ni",
+  "variant": "Ni!",
+  "submode": "fun",
+  "desc": "Ni!",
+  "needsClips": [
+    "ni"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 1,
+        "onMs": 300,
+        "offMs": 300
+      }
+    },
+    {
+      "play": "ni"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

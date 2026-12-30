@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "PanicButtonLight.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        RaftCore
+        PanicButtonAnalog
+)

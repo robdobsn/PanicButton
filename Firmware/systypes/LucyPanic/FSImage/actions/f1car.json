@@ -1,0 +1,25 @@
+{
+  "name": "f1car",
+  "variant": "F1 car",
+  "submode": "cars",
+  "ord": 1,
+  "desc": "A Formula One car passing, 8 seconds",
+  "needsClips": [
+    "f1car"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 300,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "f1car"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

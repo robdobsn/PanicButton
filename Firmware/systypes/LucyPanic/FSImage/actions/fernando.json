@@ -1,0 +1,25 @@
+{
+  "name": "fernando",
+  "variant": "Fernando's V12",
+  "submode": "cars",
+  "ord": 3,
+  "desc": "Fernando and a V12, 10 seconds",
+  "needsClips": [
+    "fernando"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 280,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "fernando"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

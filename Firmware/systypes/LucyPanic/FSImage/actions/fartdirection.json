@@ -1,0 +1,24 @@
+{
+  "name": "fartdirection",
+  "variant": "I fart in your general direction",
+  "submode": "fun",
+  "desc": "The French taunter",
+  "needsClips": [
+    "fartdirection"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 1200
+      }
+    },
+    {
+      "play": "fartdirection"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "submarine",
+  "variant": "Submarine",
+  "submode": "panic",
+  "ord": 8,
+  "desc": "Inside a diving submarine for 10 seconds, the words breathing fast",
+  "needsClips": [
+    "submarine"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 900
+      }
+    },
+    {
+      "play": "submarine"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

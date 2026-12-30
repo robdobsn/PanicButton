@@ -1,0 +1,297 @@
+{
+  "BLEMan": {
+    "advIntervalMs": 100,
+    "busConnName": "BusBLE",
+    "central": false,
+    "connIntvPrefMs": 15,
+    "enable": 0,
+    "nimLogLev": "E",
+    "peripheral": true,
+    "scanBTHome": 0,
+    "uuidCmdRespCommand": "aa76677e-9cfd-4626-a510-0d305be57c8e",
+    "uuidCmdRespResponse": "aa76677e-9cfd-4626-a510-0d305be57c8f",
+    "uuidCmdRespService": "aa76677e-9cfd-4626-a510-0d305be57c8d"
+  },
+  "CmdsAtStart": "",
+  "DevMan": {
+    "Buses": {
+      "buslist": [
+        {
+          "name": "I2CA",
+          "type": "I2C",
+          "sdaPin": 18,
+          "sclPin": 17,
+          "i2cFreq": 100000
+        }
+      ]
+    },
+    "Devices": [
+      {
+        "class": "PanicButtonSynth",
+        "name": "synth",
+        "enable": 1,
+        "bckPin": 0,
+        "wsPin": 10,
+        "dataPin": 3,
+        "ampEnPin": 9,
+        "i2sPort": 1,
+        "renderCore": 0,
+        "renderPriority": 18,
+        "outBufs": 4,
+        "outBufFrames": 256,
+        "sampleRate": 32000,
+        "voices": 8,
+        "maxVolume": 160,
+        "volume": 20,
+        "saveVolume": 1,
+        "pubMs": 50,
+        "ampIdleOffMs": 3000,
+        "clipDir": "/sd/clips,/local/clips"
+      },
+      {
+        "class": "PanicButtonPower",
+        "name": "power",
+        "enable": 1,
+        "btnPin": 8,
+        "chrgPin": 40,
+        "powerEnPin": 42,
+        "longPressMs": 2000,
+        "usbThreshMv": 1500,
+        "gauge": "1_36",
+        "strip": "",
+        "synth": "synth",
+        "light": "light",
+        "lightPressed": "pressed2",
+        "modes": "modes",
+        "lowBattPct": 15,
+        "critBattPct": 5,
+        "lowBattVolPct": 60,
+        "critVolPct": 30,
+        "idleOffS": 1800,
+        "idleOffConnS": 1800,
+        "criticalOffS": 60,
+        "standbyMin": 480,
+        "standbyScanMs": 50,
+        "pubMs": 200
+      },
+      {
+        "class": "PanicButtonLight",
+        "name": "light",
+        "enable": 1,
+        "pubMs": 50,
+        "irDeltaMv": 20,
+        "keepAliveMs": 1000,
+        "smoothing": 0.5,
+        "defaultSpanMv": 1200,
+        "baseRiseS": 30,
+        "noiseMv": 25,
+        "minSpanMv": 50,
+        "pressThresh": [70, 70, 45],
+        "releaseThresh": [50, 50, 30],
+        "fallsWhenPressed": [0, 0, 1]
+      },
+      {
+        "class": "PanicButtonLEDs",
+        "name": "leds",
+        "enable": 1,
+        "brightnessPct": 60,
+        "colour": "ff0000",
+        "power": "power",
+        "light": "light",
+        "mic": "mic",
+        "imu": "1_6a",
+        "pubMs": 200,
+        "railPin": 41,
+        "railOnLvl": 1,
+        "railFromPixel": 1,
+        "railSettleMs": 5,
+        "railOffDelayMs": 1000,
+        "strips": [
+          {
+            "pin": 14,
+            "num": 7,
+            "colorOrder": "GRB",
+            "blockingShow": 1,
+            "T0H": 0.3,
+            "T0L": 0.9,
+            "T1H": 0.7,
+            "T1L": 0.6,
+            "resetUs": 300
+          }
+        ],
+        "segments": [
+          {"name": "side", "start": 0, "num": 1, "brightnessPC": 25},
+          {"name": "dont", "start": 1, "num": 3, "brightnessPC": 100, "mono": 1},
+          {"name": "panic", "start": 4, "num": 3, "brightnessPC": 100, "mono": 1},
+          {"name": "words", "start": 1, "num": 6, "brightnessPC": 100, "mono": 1}
+        ]
+      },
+      {
+        "class": "PanicButtonMic",
+        "name": "mic",
+        "enable": 1,
+        "clkPin": 13,
+        "dataPin": 12,
+        "i2sPort": 0,
+        "sampleRate": 16000,
+        "rightSlot": 0,
+        "dsr16": 1,
+        "taskCore": 0,
+        "taskPriority": 5,
+        "dmaDescs": 6,
+        "dmaFrames": 256,
+        "sensDbfs": -37,
+        "pcmGainDb": 0,
+        "rate": 250,
+        "micOn": 1,
+        "synth": "synth",
+        "spkIdleMs": 200
+      },
+      {
+        "class": "PanicButtonVoice",
+        "name": "voice",
+        "enable": 1,
+        "mic": "mic",
+        "synth": "synth",
+        "leds": "leds",
+        "ledsSeg": "words",
+        "clkPin": 13,
+        "dataPin": 12,
+        "i2sPort": 0,
+        "rightSlot": 0,
+        "dsr16": 1,
+        "sampleRate": 16000,
+        "maxCaptureMs": 8000,
+        "silenceMs": 700,
+        "minSpeechMs": 300,
+        "prompt": "wish",
+        "tease": "tease",
+        "done": "done",
+        "offline": "cantreach",
+        "nothing": "pardon",
+        "teasePct": 0,
+        "lang": "en-GB",
+        "modes": "modes",
+        "tts": 1
+      },
+      {
+        "class": "PanicButtonModes",
+        "name": "modes",
+        "enable": 1,
+        "light": "light",
+        "pressBit": 2,
+        "power": "power",
+        "synth": "synth",
+        "leds": "leds",
+        "ledsSeg": "words",
+        "voice": "voice",
+        "mic": "mic",
+        "actionsDir": "/local/actions",
+        "pressMaxMs": 600,
+        "doubleMs": 350,
+        "longMs": 1500,
+        "setupMs": 8000,
+        "stuckMs": 10000,
+        "mode": "random",
+        "announce": 1,
+        "instantPress": 0,
+        "folders": {"party": "/sd/party"},
+        "notRandom": ["party"],
+        "scenes": {"party": {"on": "party_on", "off": "party_off", "en": 1}},
+        "lowBatt": "lowbatt",
+        "battery": "battery",
+        "offline": "cantreach",
+        "setup": "setup"
+      }
+    ]
+  },
+  "ESPOTAUpdate": {
+    "OTADirect": 1,
+    "enable": 0
+  },
+  "FileManager": {
+    "enable": 1,
+    "SDEnabled": 1,
+    "DefaultSD": 0,
+    "SDCLK": 33,
+    "SDMOSI": 34,
+    "SDMISO": 35,
+    "SDCS": 1,
+    "SDFreqKHz": 20000
+  },
+  "HomeLink": {
+    "enable": 1,
+    "pollS": 60,
+    "timeoutMs": 5000,
+    "taskCore": 0,
+    "taskPriority": 3,
+    "taskStack": 12288
+  },
+  "LogManager": {
+    "enable": 0,
+    "logDests": [
+      {
+        "enable": false,
+        "port": 8080,
+        "type": "RaftRemote"
+      }
+    ]
+  },
+  "MQTTMan": {
+    "enable": 0
+  },
+  "MainSysMod": {
+    "analog": {
+      "adcPin": 4,
+      "muxPins": [5, 6, 7],
+      "emitterPins": [21, 47, 48],
+      "irDigitalPins": [38, 39],
+      "irEnable": 1,
+      "irChannels": [0, 0, 1],
+      "scanMs": 20,
+      "settleUs": 200,
+      "samples": 4,
+      "emitterDutyPct": [15, 15, 90],
+      "emitterPwmHz": 200000
+    },
+    "touchLog": {
+      "enable": 0
+    }
+  },
+  "NetMan": {
+    "defaultHostname": "lucypanic",
+    "wifiSTAEn": 1,
+    "wifiAPEn": 1,
+    "wifiAPSSID": "LucyPanic",
+    "wifiAPPW": "dontpanic",
+    "NTPServer": "pool.ntp.org",
+    "timezone": "GMT0BST,M3.5.0/1,M10.5.0"
+  },
+  "Publish": {
+    "enable": 1
+  },
+  "SerialConsole": {
+    "enable": 1
+  },
+  "SysManager": {
+    "DefaultName": "lucypanic",
+    "monitorPeriodMs": 10000,
+    "pauseWiFiforBLE": 1,
+    "reportList": [
+      "NetMan",
+      "SysMan"
+    ],
+    "slowSysModMs": 50
+  },
+  "SysTypeName": "LucyPanic",
+  "WebServer": {
+    "enable": 1,
+    "websockets": [
+      {
+        "pcol": "RICSerial",
+        "pfix": "ws"
+      }
+    ]
+  },
+  "WebUI": ""
+}

@@ -1,0 +1,25 @@
+{
+  "name": "subalarm",
+  "variant": "Submersion alarm",
+  "submode": "panic",
+  "ord": 7,
+  "desc": "A submersion alarm, 8 seconds of it, the words strobing",
+  "needsClips": [
+    "subalarm"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 400,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "subalarm"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

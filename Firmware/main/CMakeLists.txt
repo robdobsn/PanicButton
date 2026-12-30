@@ -1,0 +1,26 @@
+# Register main component
+set(_main_requires
+    RaftCore
+    RaftSysMods
+    RaftWebServer
+    RaftI2C
+    MainSysMod
+    PanicButtonSynth
+    PanicButtonPower
+    PanicButtonLight
+    PanicButtonLEDs
+    PanicButtonMic
+    PanicButtonModes
+    HomeLink
+    PanicButtonVoice
+    PanicButtonAnalog
+    esp_driver_gpio
+)
+idf_component_register(
+    SRCS
+        "main.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        ${_main_requires}
+)

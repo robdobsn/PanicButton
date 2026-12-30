@@ -1,0 +1,9 @@
+{
+    "sources": {
+        "raftcore": { "bundled": true },
+        "local": { "path": "../../devtypes" }
+    },
+    "builtin": {
+        "include": ["local:PanicButtonIMU", "raftcore:MAX17048"]
+    }
+}

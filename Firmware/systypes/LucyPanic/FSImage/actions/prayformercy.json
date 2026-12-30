@@ -1,0 +1,26 @@
+{
+  "name": "prayformercy",
+  "variant": "Pray for mercy",
+  "submode": "fun",
+  "desc": "Pray for mercy",
+  "needsClips": [
+    "prayformercy"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 3,
+        "onMs": 200,
+        "offMs": 200
+      }
+    },
+    {
+      "play": "prayformercy"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

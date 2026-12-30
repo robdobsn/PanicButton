@@ -1,0 +1,22 @@
+{
+  "name": "complaint",
+  "variant": "I wish to make a complaint",
+  "submode": "fun",
+  "desc": "The dead parrot sketch",
+  "needsClips": [
+    "complaint"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "rgb": "ffffff"
+      }
+    },
+    {
+      "play": "complaint"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

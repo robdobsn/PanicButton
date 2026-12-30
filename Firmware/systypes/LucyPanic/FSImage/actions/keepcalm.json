@@ -1,0 +1,35 @@
+{
+  "name": "keepcalm",
+  "variant": "Keep calm",
+  "submode": "panic",
+  "ord": 4,
+  "desc": "Keep calm: a soft two-note chime and a slow glow",
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 2200
+      }
+    },
+    {
+      "synth": {
+        "instrument": "flute",
+        "velocity": 80,
+        "notes": [
+          [
+            72,
+            550
+          ],
+          [
+            67,
+            1100
+          ]
+        ]
+      }
+    },
+    {
+      "wait": 1500
+    }
+  ]
+}

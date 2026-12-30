@@ -1,0 +1,41 @@
+widths [16, 24, 32, 32, 48, 48], strides [2, 1, 2, 1, 1], 8281 parameters, window 100 frames x 40 mel
+epoch 1/30: loss 0.4749, val acc 0.7109 (57 s)
+epoch 2/30: loss 0.2945, val acc 0.8145 (56 s)
+epoch 3/30: loss 0.1930, val acc 0.8809 (56 s)
+epoch 4/30: loss 0.1532, val acc 0.9082 (56 s)
+epoch 5/30: loss 0.1369, val acc 0.9023 (56 s)
+epoch 6/30: loss 0.1259, val acc 0.9229 (55 s)
+epoch 7/30: loss 0.1199, val acc 0.9111 (56 s)
+epoch 8/30: loss 0.1139, val acc 0.9277 (55 s)
+epoch 9/30: loss 0.1116, val acc 0.9316 (55 s)
+epoch 10/30: loss 0.1075, val acc 0.9346 (56 s)
+epoch 11/30: loss 0.1012, val acc 0.9297 (56 s)
+epoch 12/30: loss 0.1010, val acc 0.9473 (55 s)
+epoch 13/30: loss 0.0970, val acc 0.9189 (55 s)
+epoch 14/30: loss 0.0914, val acc 0.9375 (56 s)
+epoch 15/30: loss 0.0923, val acc 0.9443 (63 s)
+epoch 16/30: loss 0.0896, val acc 0.9512 (55 s)
+epoch 17/30: loss 0.0862, val acc 0.9531 (55 s)
+epoch 18/30: loss 0.0860, val acc 0.9541 (55 s)
+epoch 19/30: loss 0.0818, val acc 0.9570 (59 s)
+epoch 20/30: loss 0.0820, val acc 0.9521 (61 s)
+epoch 21/30: loss 0.0799, val acc 0.9502 (58 s)
+epoch 22/30: loss 0.0786, val acc 0.9590 (55 s)
+epoch 23/30: loss 0.0752, val acc 0.9600 (55 s)
+epoch 24/30: loss 0.0767, val acc 0.9600 (55 s)
+epoch 25/30: loss 0.0744, val acc 0.9619 (55 s)
+epoch 26/30: loss 0.0762, val acc 0.9551 (55 s)
+epoch 27/30: loss 0.0741, val acc 0.9619 (55 s)
+epoch 28/30: loss 0.0746, val acc 0.9570 (59 s)
+epoch 29/30: loss 0.0738, val acc 0.9629 (61 s)
+epoch 30/30: loss 0.0731, val acc 0.9590 (55 s)
+validation windows (held-out voices): acc 0.9463
+  thr 0.50: miss 0.114, false accept 0.0271 (partial:0.001 neg:0.039 noise:0.013)
+  thr 0.70: miss 0.153, false accept 0.0173 (partial:0.001 neg:0.025 noise:0.007)
+  thr 0.85: miss 0.247, false accept 0.0086 (partial:0.000 neg:0.012 noise:0.004)
+  thr 0.95: miss 0.454, false accept 0.0029 (partial:0.000 neg:0.004 noise:0.001)
+streaming (thr 0.85, every 12 hops, mean of 2): 75.0 false accepts/hour, hit rate 0.765
+lucy_panic.kws: 34128 bytes
+vec_pos: 7 scores, max 0.8528, detections []
+vec_neg: 7 scores, max 0.0435, detections []
+vec_noise: 7 scores, max 0.0008, detections []

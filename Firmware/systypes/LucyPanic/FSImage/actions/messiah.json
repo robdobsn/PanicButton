@@ -1,0 +1,24 @@
+{
+  "name": "messiah",
+  "variant": "He's not the Messiah",
+  "submode": "fun",
+  "desc": "He's not the Messiah, he's a very naughty boy",
+  "needsClips": [
+    "messiah"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "breathe",
+        "colour": "ffffff",
+        "rateMs": 2000
+      }
+    },
+    {
+      "play": "messiah"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

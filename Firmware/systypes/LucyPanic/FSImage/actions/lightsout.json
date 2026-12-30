@@ -1,0 +1,27 @@
+{
+  "name": "lightsout",
+  "variant": "Lights out and away we go",
+  "submode": "cars",
+  "ord": 0,
+  "desc": "Crofty: it's lights out and away we go, the words as the start lights",
+  "needsClips": [
+    "lightsout"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 5,
+        "onMs": 220,
+        "offMs": 220
+      }
+    },
+    {
+      "play": "lightsout"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "lowbatt",
+  "desc": "Battery low: a quiet hint (runs by itself once)",
+  "steps": [
+    {"leds": {"pattern": "flash", "colour": "ffa000", "n": 2, "onMs": 200, "offMs": 200}},
+    {"synth": {"instrument": "bell", "velocity": 60, "notes": [[60, 160], [55, 320]]}},
+    {"wait": 800}
+  ]
+}

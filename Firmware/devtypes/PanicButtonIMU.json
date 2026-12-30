@@ -1,0 +1,174 @@
+{
+    "_notes": "ST LSM6DS3TR-C 6-axis IMU on the PanicButton (v0.1 main board, underside), at 0x6A. Based on RaftCore's LSM6DS3TRC record (same detection, FIFO setup, poll and scaling - see its notes), with two changes for the PanicButton: (1) Board-frame axes: the chip is mounted turned 180 degrees about Y, so x and z (accel and gyro) are negated in the decode. The board frame, seen from the top: X to 3 o'clock, Y to 12 o'clock (the USB edge), Z out of the top; so top up gives az +1 g. Measured on v0.1 (2026-11-09): with RaftCore's record, top up read az -0.99 g, USB edge up ay +0.99, 3 o'clock up ax -1.03. (2) Gyro high-pass filter off: init writes CTRL7_G (0x16) = 0x00 rather than 0x40 (HP_EN_G, 16 mHz), whose ~10 s time constant left a fading rotation of 5-15 deg/s after each movement. Gyro bias is to be removed by a still-time calibration in firmware. The PanicButton selects this record instead of RaftCore's LSM6DS3TRC (DeviceTypeSources.json): both match 0x6A. Each axis is read as a signed 16-bit value and negated where needed; -32768 is limited to -32767 so that its negation fits.",
+    "addresses": "0x6a-0x6b",
+    "detectionValues": "0x0f=0x6a",
+    "initValues": "0x0a00&0x1244&0x1048&0x114c&0x1600&0x0809&0x0980&0x06fc&0x0703&0x0a26",
+    "pollInfo": {
+        "c": "0x20=r2&0x3a=r4&0x3e=r{$1.w12:mask0FFF*2:max240}",
+        "i": 50,
+        "s": 20
+    },
+    "scanPriority": "high",
+    "devInfoJson": {
+        "name": "PanicButton IMU",
+        "desc": "6-Axis IMU, board-frame axes",
+        "manu": "ST",
+        "type": "PanicButtonIMU",
+        "clas": [
+            "ACC",
+            "GYRO"
+        ],
+        "resp": {
+            "b": 246,
+            "a": [
+                {
+                    "n": "gx",
+                    "vt": "imu",
+                    "vo": {
+                        "gyro": [
+                            "gx",
+                            "gy",
+                            "gz"
+                        ],
+                        "accel": [
+                            "ax",
+                            "ay",
+                            "az"
+                        ]
+                    },
+                    "t": "<h",
+                    "u": "&deg;/s",
+                    "r": [
+                        -2000,
+                        2000
+                    ],
+                    "d": 14.285714,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "gy",
+                    "t": "<h",
+                    "u": "&deg;/s",
+                    "r": [
+                        -2000,
+                        2000
+                    ],
+                    "d": 14.285714,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "gz",
+                    "t": "<h",
+                    "u": "&deg;/s",
+                    "r": [
+                        -2000,
+                        2000
+                    ],
+                    "d": 14.285714,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "ax",
+                    "t": "<h",
+                    "u": "g",
+                    "r": [
+                        -4.0,
+                        4.0
+                    ],
+                    "d": 8192,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "ay",
+                    "t": "<h",
+                    "u": "g",
+                    "r": [
+                        -4.0,
+                        4.0
+                    ],
+                    "d": 8192,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "az",
+                    "t": "<h",
+                    "u": "g",
+                    "r": [
+                        -4.0,
+                        4.0
+                    ],
+                    "d": 8192,
+                    "f": ".2f",
+                    "o": "float"
+                },
+                {
+                    "n": "temp",
+                    "t": "<h",
+                    "u": "&deg;C",
+                    "r": [
+                        -40,
+                        85
+                    ],
+                    "d": 256,
+                    "a": 25,
+                    "f": ".1f",
+                    "o": "float"
+                }
+            ],
+            "c": {
+                "n": "panicbutton_imu_fifo",
+                "c": "int T=(buf[1]<<8)|buf[0];int W=((buf[3]&0x0F)<<8)|buf[2];int P=((buf[5]&0x03)<<8)|buf[4];int skip=(6-P%6)%6;int N=(W-skip)/6;int maxN=(240-skip*2)/12;if(N>maxN){N=maxN;}if(N<1){N=0;}int k=6+skip*2;int i=0;while(i<N){int v=0;v=(buf[k+1]<<8)|buf[k];if(v>=32768){v=v-65536;}if(v<-32767){v=-32767;}out.gx=0-v;v=(buf[k+3]<<8)|buf[k+2];if(v>=32768){v=v-65536;}out.gy=v;v=(buf[k+5]<<8)|buf[k+4];if(v>=32768){v=v-65536;}if(v<-32767){v=-32767;}out.gz=0-v;v=(buf[k+7]<<8)|buf[k+6];if(v>=32768){v=v-65536;}if(v<-32767){v=-32767;}out.ax=0-v;v=(buf[k+9]<<8)|buf[k+8];if(v>=32768){v=v-65536;}out.ay=v;v=(buf[k+11]<<8)|buf[k+10];if(v>=32768){v=v-65536;}if(v<-32767){v=-32767;}out.az=0-v;out.temp=T;k+=12;i++;next;}"
+            },
+            "us": 9615
+        },
+        "actions": [
+            {
+                "n": "_conf.rate",
+                "t": "B",
+                "r": [
+                    12.5,
+                    416
+                ],
+                "d": 104,
+                "desc": "Sensor ODR (Hz)",
+                "map": {
+                    "12.5": {
+                        "w": "0a00&1018&111C&06fc&0703&0a0E",
+                        "i": 100000,
+                        "s": 5
+                    },
+                    "26": {
+                        "w": "0a00&1028&112C&06fc&0703&0a16",
+                        "i": 100000,
+                        "s": 5
+                    },
+                    "52": {
+                        "w": "0a00&1038&113C&06fc&0703&0a1E",
+                        "i": 50000,
+                        "s": 10
+                    },
+                    "104": {
+                        "w": "0a00&1048&114C&06fc&0703&0a26",
+                        "i": 50000,
+                        "s": 20
+                    },
+                    "208": {
+                        "w": "0a00&1058&115C&06fc&0703&0a2E",
+                        "i": 25000,
+                        "s": 30
+                    },
+                    "416": {
+                        "w": "0a00&1068&116C&06fc&0703&0a36",
+                        "i": 15000,
+                        "s": 50
+                    }
+                }
+            }
+        ]
+    }
+}

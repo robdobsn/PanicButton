@@ -1,0 +1,10 @@
+{
+  "name": "battery",
+  "desc": "Battery critical: I need charging (runs by itself before the board switches off)",
+  "steps": [
+    {"leds": {"pattern": "flash", "colour": "ff0000", "n": 3, "onMs": 250, "offMs": 250}},
+    {"synth": {"instrument": "bass", "velocity": 110, "notes": [[52, 220], [48, 220], [45, 500]]}},
+    {"play": "battery"},
+    {"wait": 1500}
+  ]
+}

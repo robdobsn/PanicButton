@@ -1,0 +1,83 @@
+{
+  "name": "dive",
+  "variant": "Dive! Dive! Dive!",
+  "submode": "panic",
+  "ord": 0,
+  "desc": "The classic dive alarm, the words alternating",
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 250
+      }
+    },
+    {
+      "synth": {
+        "instrument": "brass",
+        "velocity": 120,
+        "glideMs": 320,
+        "notes": [
+          [
+            55,
+            360
+          ],
+          [
+            62,
+            360,
+            1
+          ],
+          [
+            55,
+            360,
+            1
+          ],
+          [
+            62,
+            360,
+            1
+          ],
+          [
+            0,
+            150
+          ]
+        ],
+        "repeat": 2
+      }
+    },
+    {
+      "play": "dive"
+    },
+    {
+      "synth": {
+        "instrument": "brass",
+        "velocity": 120,
+        "glideMs": 320,
+        "notes": [
+          [
+            55,
+            360
+          ],
+          [
+            62,
+            360,
+            1
+          ],
+          [
+            55,
+            360,
+            1
+          ],
+          [
+            62,
+            360,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "wait": 400
+    }
+  ]
+}

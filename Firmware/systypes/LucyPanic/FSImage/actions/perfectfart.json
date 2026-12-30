@@ -1,0 +1,26 @@
+{
+  "name": "perfectfart",
+  "variant": "The perfect raspberry",
+  "submode": "fun",
+  "desc": "Short and to the point",
+  "needsClips": [
+    "perfectfart"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 1,
+        "onMs": 200,
+        "offMs": 200
+      }
+    },
+    {
+      "play": "perfectfart"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

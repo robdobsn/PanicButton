@@ -1,0 +1,26 @@
+{
+  "name": "knightsni",
+  "variant": "The Knights who say Ni",
+  "submode": "fun",
+  "desc": "Monty Python and the Holy Grail",
+  "needsClips": [
+    "knightsni"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 4,
+        "onMs": 150,
+        "offMs": 150
+      }
+    },
+    {
+      "play": "knightsni"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

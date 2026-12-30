@@ -1,0 +1,25 @@
+{
+  "name": "vanzini",
+  "variant": "Problemi, Vanzini",
+  "submode": "cars",
+  "ord": 6,
+  "desc": "Team radio in Italian, 10 seconds",
+  "needsClips": [
+    "vanzini"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 400
+      }
+    },
+    {
+      "play": "vanzini"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

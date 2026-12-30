@@ -1,0 +1,111 @@
+# Define configuration
+# Remove/repace these comments to set level to debug/info
+
+# Default log level
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+# ... but debug lines stay compiled in so a tag can be raised at run time (the SD card driver, in main.cpp)
+CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+
+# Flash size
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# PSRAM (2 MB quad) - boot continues without it if it isn't found
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+# Serial port (console on the built-in USB Serial/JTAG peripheral)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# Partition Table
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="build/raft/partitions.csv"
+
+# Bluetooth: compiled out of the LucyPanic build (2026-12-01) to give its controller and host memory (30-50 KB of
+# internal RAM) to the card streaming, HTTPS and web server. The panic button is set up over Wi-Fi (the web page and
+# the LucyPanic access point). To bring BLE back: CONFIG_BT_ENABLED=y plus the NimBLE lines below, the modem-sleep
+# lines further down, and "BLEMan": {"enable": 1} in SysTypes.json.
+CONFIG_BT_ENABLED=n
+# CONFIG_BT_NIMBLE_ENABLED=y
+# CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+# CONFIG_BT_NIMBLE_CRYPTO_STACK_MBEDTLS=n
+# CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+# CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=6144
+# CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+
+
+# Common ESP-related
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=10000
+
+# Run the main task (which runs loop() for every SysMod) on core 1 - away from the WiFi, BLE and
+# other system tasks which run on core 0. Remove the following line to run the main task on core 0.
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU1=y
+
+# CPU speed (the ESP-IDF default is 160 MHz) - main loop work such as receiving and decoding messages
+# is about a third faster at 240 MHz
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# RTC clock from the 32 kHz crystal (X1 on GPIO15/16), which BLE needs in low-power modes (ESP-IDF falls back to the
+# internal oscillator, with a warning, if the crystal doesn't start)
+CONFIG_RTC_CLK_SRC_EXT_CRYS=y
+
+# BLE controller sleeps between radio events (modem sleep) on the 32 kHz crystal, rather than keeping the main
+# crystal running (only with CONFIG_BT_ENABLED=y, see above)
+# CONFIG_BT_CTRL_MODEM_SLEEP=y
+# CONFIG_BT_CTRL_MODEM_SLEEP_MODE_1=y
+# CONFIG_BT_CTRL_LPCLK_SEL_EXT_32K_XTAL=y
+
+# FreeRTOS
+CONFIG_FREERTOS_HZ=1000
+
+# mDNS
+CONFIG_MDNS_PREDEF_NETIF_STA=y
+
+# lwIP
+# Raise the socket limit (IDF default is 10) and active TCP limit (IDF default is 16) as web
+# server, websocket and RaftRemote connections can exhaust them - running out of heap is easier
+# to diagnose than running out of sockets
+CONFIG_LWIP_MAX_SOCKETS=24
+CONFIG_LWIP_MAX_ACTIVE_TCP=24
+
+# Build type
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_DISABLE=y
+
+# Debug checks for thread-safety and memory corruption problems
+# These cost code size and speed so are intended for development builds only
+# To use them:
+#   - comment out CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_DISABLE=y above (the lwIP thread-safety
+#     check is an assertion so it does nothing at all while assertions are disabled)
+#   - uncomment the lines below
+#   - consider also enabling RAFT_MAIN_TASK_CHECK_ABORT in systypes/Common/features.cmake
+# CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE=y
+# CONFIG_LWIP_CHECK_THREAD_SAFETY=y
+# CONFIG_HEAP_POISONING_COMPREHENSIVE=y
+
+# IR emitter pulse guard: its timer interrupt must run while flash is written (all tasks stalled)
+CONFIG_GPTIMER_ISR_CACHE_SAFE=y
+
+# LucyPanic: HTTPS to Home Assistant through Cloudflare needs the certificate bundle (the common
+# roots are enough and save about 60 KB against the full bundle)
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
+
+# LucyPanic: internal heap is scarce (Wi-Fi, the HTTP task, voice capture, card streaming); allocations over 4 KB go
+# to PSRAM (drivers ask for DMA-capable memory explicitly, so they are unaffected)
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+
+# More to PSRAM (2026-12-01, measured with SysManager heapDetail: internal heap fell to 840 bytes when a card
+# directory listing or a clip start coincided with Wi-Fi activity). Wi-Fi and lwIP control structures, the mDNS
+# task and buffers, and mbedTLS (a TLS handshake to Home Assistant needs 35-45 KB) come from PSRAM. BSS in PSRAM
+# lets the synth put its 8 KB sine table there (EXT_RAM_BSS_ATTR in ESP32Synth.cpp).
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_MDNS_MEMORY_ALLOC_SPIRAM=y
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+
+# FatFs (the microSD card only; flash uses LittleFS) with 512-byte sectors, which is what SD cards have. The ESP-IDF
+# default of 4096 (for wear-levelled flash) gives every open file a 4 KB cache and a 4 KB sector buffer in internal
+# RAM, about 12 KB per card file open.
+CONFIG_FATFS_SECTOR_512=y

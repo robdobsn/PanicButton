@@ -1,0 +1,26 @@
+{
+  "name": "notdead",
+  "variant": "I'm not dead",
+  "submode": "fun",
+  "desc": "I'm not dead!",
+  "needsClips": [
+    "notdead"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "flash",
+        "colour": "ffffff",
+        "n": 2,
+        "onMs": 250,
+        "offMs": 250
+      }
+    },
+    {
+      "play": "notdead"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

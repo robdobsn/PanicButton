@@ -1,0 +1,3 @@
+# Amazon Transcribe's streaming client, and a boto3 new enough for TranscribeAudio (the Lambda runtime's own may not be)
+amazon-transcribe>=0.6
+boto3>=1.45.8

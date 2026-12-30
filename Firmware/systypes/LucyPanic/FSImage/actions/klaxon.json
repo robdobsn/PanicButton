@@ -1,0 +1,25 @@
+{
+  "name": "klaxon",
+  "variant": "Submarine klaxon",
+  "submode": "panic",
+  "ord": 1,
+  "desc": "A submarine's klaxon, the words alternating fast",
+  "needsClips": [
+    "klaxon"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 180
+      }
+    },
+    {
+      "play": "klaxon"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

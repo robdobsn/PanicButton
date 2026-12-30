@@ -1,0 +1,25 @@
+{
+  "name": "v10",
+  "variant": "V10",
+  "submode": "cars",
+  "ord": 2,
+  "desc": "A V10 at full chat, 8 seconds",
+  "needsClips": [
+    "v10"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "beat",
+        "rateMs": 250,
+        "onMs": 120
+      }
+    },
+    {
+      "play": "v10"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}

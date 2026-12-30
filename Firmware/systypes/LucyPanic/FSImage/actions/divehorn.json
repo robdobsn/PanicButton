@@ -1,0 +1,25 @@
+{
+  "name": "divehorn",
+  "variant": "Dive horn",
+  "submode": "panic",
+  "ord": 5,
+  "desc": "The dive horn, the words alternating",
+  "needsClips": [
+    "divehorn"
+  ],
+  "steps": [
+    {
+      "leds": {
+        "pattern": "alternate",
+        "colour": "ffffff",
+        "onMs": 300
+      }
+    },
+    {
+      "play": "divehorn"
+    },
+    {
+      "wait": 300
+    }
+  ]
+}
