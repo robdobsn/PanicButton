@@ -25,6 +25,3 @@ the speech made with Piper, the earcon and the wake word model are.
 **Licence.** [MIT](LICENSE). The synthesiser engine is a modified copy of ESP32Synth, also MIT, with its own
 [licence](Firmware/components/PanicButtonSynth/LICENSE-ESP32Synth).
 
-
-**Licence.** [MIT](LICENSE). The synthesiser engine is a modified copy of ESP32Synth, also MIT, with its own
-[licence](Firmware/components/PanicButtonSynth/LICENSE-ESP32Synth).
