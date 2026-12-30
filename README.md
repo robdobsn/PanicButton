@@ -2,7 +2,7 @@
 
 A battery-powered "panic button" that looks like a standard 22 mm emergency-stop station: a yellow lid, a black
 base and a red mushroom button. Pressing it lights a hidden DON'T PANIC message, plays sounds, rolls dice, drives
-home automation, and answers questions when spoken to, through a press or the wake word "Lucy Panic". Inside is a
+home automation, and answers questions when spoken to, through a press. Inside is a
 custom ESP32-S3 board, a LiPo cell and a 40 mm speaker; the only port is USB-C.
 
 | Folder | What |
@@ -13,9 +13,8 @@ custom ESP32-S3 board, a LiPo cell and a 40 mm speaker; the only port is USB-C.
 | [devdocs/panic-button-design-plan.md](devdocs/panic-button-design-plan.md) | The mechanical design plan: measurements of the original e-stop station, the architecture, stages and decisions |
 
 **Privacy.** The microphone's samples never leave the board except for one voice request at a time, after the
-owner pressed the button or said the wake word and heard the prompt, to the assistant service or Home Assistant
-URL the owner configured, with the message lit red for the whole capture. The wake word is detected on the
-device. The firmware's component headers (`PanicButtonMic.h`, `PanicButtonVoice.h`) state the rules and must be reviewed with
+owner pressed the button and heard the prompt, to the assistant service or Home Assistant
+URL the owner configured, with the message lit red for the whole capture. The firmware's component headers (`PanicButtonMic.h`, `PanicButtonVoice.h`) state the rules and must be reviewed with
 any change.
 
 **Sounds.** The recordings of commercial music and broadcasts that the one-off device plays are not in this
