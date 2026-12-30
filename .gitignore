@@ -5,6 +5,3 @@ Enclosure/output/*.step
 # the Lambda package that Cloud/assist/deploy.py builds
 Cloud/assist/build/
 __pycache__/
-
-# the board model the enclosure scripts load is not included
-Enclosure/pcb_model/

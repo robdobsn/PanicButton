@@ -27,7 +27,7 @@ Inside:
           support) and 3 bosses for the speaker clamp; the speaker sits
           face-down in a TPU seal (speaker_seal) inside the locating rim
         - underside: 4 corner recesses + peg holes for the printed feet, and the gift message
-          in two arcs round the grille (reads correctly from below), filled
+          in an arc round the grille (reads correctly from below), filled
           flush with yellow (base_yellow: one two-colour print with the base)
         - a shallow recess for a 20 x 20 mm QR label on the east wall
   speaker_seal - TPU boot round the speaker rim: 1 mm ring under it + 1 mm
@@ -278,11 +278,10 @@ class Shell:
     foot_hole_d: float = 4.0
     foot_hole_depth: float = 4.5   # above the recess floor
     foot_pts: tuple = ((29.25, 29.25), (-29.25, 29.25), (29.25, -29.25), (-29.25, -29.25))
-    # gift message, debossed in the underside in two arcs round the grille.
+    # gift message, debossed in the underside in an arc round the grille.
     # (text, arc centre deg, baseline radius, tops outward) in the frame seen from
     # BELOW (u = -x, v = y), so it reads correctly when the box is turned over
-    msg_lines: tuple = (("Happy Xmas Lucy,", 90.0, 22.5, True),
-                        ("love Rob 2026 xx", 245.0, 26.5, False))
+    msg_lines: tuple = (("Happy Xmas 2026", 90.0, 22.5, True),)
     msg_font_size: float = 7.0     # caps ~4.8 mm
     msg_depth: float = 0.6
     # QR label recess on the east wall (20 x 20 label)

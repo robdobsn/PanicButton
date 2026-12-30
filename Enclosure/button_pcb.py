@@ -1,10 +1,9 @@
 """
 Panic Button - PanicButton PCB reference model, loaded from the KiCad STEP export
-(pcb_model/board.step). Not printed. The STEP is not in the repository: without it the
-board can't be loaded, but the print files are ready made in output/.
+(pcb_model/PanicButton_PCB.step). Not printed.
 
 The STEP takes ~9 s to import, so the labelled components are cached in
-.cache/board.pkl and the cache is rebuilt whenever the STEP is newer.
+.cache/PanicButton_PCB.pkl and the cache is rebuilt whenever the STEP is newer.
 
 Key features are found from the component labels (footprint names), so they
 follow the board if the STEP is re-exported:
@@ -31,13 +30,11 @@ from pathlib import Path
 from build123d import Compound, Pos, Vector, import_step
 
 HERE = Path(__file__).resolve().parent
-STEP = HERE / "pcb_model" / "board.step"
-CACHE = HERE / ".cache" / "board.pkl"
+STEP = HERE / "pcb_model" / "PanicButton_PCB.step"
+CACHE = HERE / ".cache" / "PanicButton_PCB.pkl"
 
 
 def _load_components() -> list[tuple[str, Compound]]:
-    if not STEP.exists():
-        raise SystemExit(f"{STEP} not found: the board model is not in the repository (see README.md)")
     if CACHE.exists() and CACHE.stat().st_mtime > STEP.stat().st_mtime:
         return pickle.loads(CACHE.read_bytes())
     print(f"importing {STEP.name} (one-off, ~10 s)...")
